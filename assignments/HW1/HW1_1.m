@@ -1,7 +1,7 @@
 %[text] # Homework 1.1 - Introduction to MATLAB
 %[text] **Goal:** get comfortable running code, using MATLAB as a calculator, storing values in variables and keeping your session tidy, and learn what is inside the computer that runs your code: bits and bytes, how many bits a number needs, adding in binary, and overflow.
 %[text] **How to work:** the file is split into sections. Click inside a section and press **Ctrl+Enter** (**Cmd+Enter** on a Mac) to run only that section. Replace every `NaN` with your own code (`NaN` means "not a number"; it is only a placeholder). Type written answers between the quotes `""`.
-%[text] This homework is practice. Try every question yourself before asking a classmate or an AI. Getting an error is a normal part of programming, and section D is about exactly that.
+%[text] This homework is practice. Try every question yourself before asking a classmate. Getting an error is a normal part of programming, and section D is about exactly that.
 clear; close all; clc;
 % The next lines find your course folder (the one that holds activate.m) and set MATLAB up. Leave them as they are.
 try
