@@ -4,13 +4,19 @@
 %[text] This homework is practice. Try every question yourself before asking a classmate or an AI. Getting an error is a normal part of programming, and section D is about exactly that.
 clear; close all; clc;
 % The next lines find your course folder (the one that holds activate.m) and set MATLAB up. Leave them as they are.
-try, course_folder = fileparts(matlab.desktop.editor.getActiveFilename); catch, course_folder = ''; end
+try
+    course_folder = fileparts(matlab.desktop.editor.getActiveFilename);
+catch
+    course_folder = '';
+end
 for try_folder = {course_folder, fileparts(mfilename('fullpath')), pwd, fileparts(which('activate'))}
     course_folder = try_folder{1};
     while ~isempty(course_folder) && ~isfile(fullfile(course_folder, 'activate.m')) && ~strcmp(course_folder, fileparts(course_folder))
         course_folder = fileparts(course_folder);
     end
-    if ~isempty(course_folder) && isfile(fullfile(course_folder, 'activate.m')), break, end
+    if ~isempty(course_folder) && isfile(fullfile(course_folder, 'activate.m'))
+        break
+    end
 end
 if isempty(course_folder) || ~isfile(fullfile(course_folder, 'activate.m'))
     error('Cannot find the course folder. Use the path bar in MATLAB to go to your bme3053-2027-spring folder, then press Run again.')
