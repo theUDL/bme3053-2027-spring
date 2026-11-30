@@ -32,7 +32,7 @@ pledge_items = ["I will be courteous, respectful & humble in everything I do.",.
     "I will be responsible and work hard in order to succeed.",... %[output:3773d0b5]
     "I will work diligently with discipline.",... %[output:3773d0b5]
     "I will learn and apply computer programming.",... %[output:3773d0b5]
-    "I will try as hard as I can before I use AI."]; %[output:group:74dcaba4] %[output:3773d0b5]
+    "I will try as hard as I can on my own first."]; %[output:group:74dcaba4] %[output:3773d0b5]
 %%
 %[text] ## create UI object
 
@@ -193,5 +193,5 @@ end
 %   data: {"layout":"onright"}
 %---
 %[output:3773d0b5]
-%   data: {"dataType":"matrix","outputData":{"columns":6,"header":"1×6 string array","name":"pledge_items","rows":1,"type":"string","value":[["I will be courteous, respectful & humble in everything I do.","I will do my best in this course.","I will be responsible and work hard in order to succeed.","I will work diligently with discipline.","I will learn and apply computer programming.","I will try as hard as I can before I use AI."]]}}
+%   data: {"dataType":"matrix","outputData":{"columns":6,"header":"1×6 string array","name":"pledge_items","rows":1,"type":"string","value":[["I will be courteous, respectful & humble in everything I do.","I will do my best in this course.","I will be responsible and work hard in order to succeed.","I will work diligently with discipline.","I will learn and apply computer programming.","I will try as hard as I can on my own first."]]}}
 %---
