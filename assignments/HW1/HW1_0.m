@@ -1,26 +1,7 @@
 %[text] # HW 1.0 - Introduction to MATLAB programming!
 %[text] Type your name between the quotes on the `student_name` line below, then press **Run**. The pledge is not saved until your name is there.
 %%
-% The next lines find your course folder (the one that holds activate.m) and set MATLAB up. Leave them as they are.
-try
-    course_folder = fileparts(matlab.desktop.editor.getActiveFilename);
-catch
-    course_folder = '';
-end
-for try_folder = {course_folder, fileparts(mfilename('fullpath')), pwd, fileparts(which('activate'))}
-    course_folder = try_folder{1};
-    while ~isempty(course_folder) && ~isfile(fullfile(course_folder, 'activate.m')) && ~strcmp(course_folder, fileparts(course_folder))
-        course_folder = fileparts(course_folder);
-    end
-    if ~isempty(course_folder) && isfile(fullfile(course_folder, 'activate.m'))
-        break
-    end
-end
-if isempty(course_folder) || ~isfile(fullfile(course_folder, 'activate.m'))
-    error('Cannot find the course folder. Use the path bar in MATLAB to go to your bme3053-2027-spring folder, then press Run again.')
-end
-run(fullfile(course_folder, 'activate.m'))
-cd(course_folder)
+course_setup;   % finds your course folder and sets MATLAB up
 %%
 student_name = 'ENTER YOUR NAME HERE';
 %[text] Now click **Run**. When you have finished checking off all the pledge items and setting your comfort level with coding, X out of the window (close it) to save the pledge.
