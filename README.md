@@ -20,15 +20,21 @@ You copy it to your computer once with Git, and after that one short command bri
    You now have a folder `Documents/bme3053-2027-spring`. Keep it there: do not put it inside OneDrive,
    iCloud, Google Drive or Dropbox, and do not rename the folders inside it.
 5. **Open it in MATLAB.** Start MATLAB (restart it if it was open while you installed Git). Use the path bar
-   at the top to go to the `bme3053-2027-spring` folder. You are in the right place when you see `activate.m`
-   in the Files panel.
-6. **Activate the course.** In the Command Window, type `activate` and press Enter.
-7. Open `assignments/HW1/HW1_0.m` and press **Run**.
+   at the top to go to the `bme3053-2027-spring` folder. You are in the right place when you see the
+   `assignments` folder in the Files panel.
+6. Open `assignments/HW1/HW1_0.m` and press **Run**.
 
-## Every time you start MATLAB
+## Working on a homework
 
-Go to the `bme3053-2027-spring` folder and type `activate` in the Command Window. It tells MATLAB where the
-course files are. Without it, the homework files cannot find their data or their checkers.
+Open the homework file from the `assignments` folder and press **Run**. Its first lines find the course
+folder, move MATLAB into it and tell MATLAB where the course files are, so you always work inside
+`bme3053-2027-spring`. If MATLAB asks "Change Folder" or "Add to Path", either choice is fine.
+
+Keep the homework files where they are. A homework that is copied or moved out of the course folder cannot
+find its data or its checker, and MATLAB will say that it cannot find the course folder.
+
+You can also set MATLAB up yourself at any time: go to the `bme3053-2027-spring` folder and type `activate`
+in the Command Window.
 
 ## Every week: get the new files
 
