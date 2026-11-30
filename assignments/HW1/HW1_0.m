@@ -4,6 +4,7 @@
 run("activate.m")
 %%
 student_name = 'ENTER YOUR NAME HERE';
+%[text] Now click **Run**. When you have finished checking off all the pledge items and setting your comfort level with coding, X out of the window (close it) to save the pledge.
 %%
 %[text] ## Pledge strings
 
