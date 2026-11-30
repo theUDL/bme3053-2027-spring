@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  html, body { margin: 0; height: 100%; background: #666; font-family: sans-serif; }
+  #scroller { height: 100%; overflow-y: scroll; box-sizing: border-box; padding-bottom: 34px; }
+  #scroller img { display: block; width: 96%; margin: 8px auto; box-shadow: 0 1px 4px rgba(0,0,0,.5); }
+  #end { text-align: center; color: #fff; padding: 14px 0 20px; font-weight: bold; }
+  #status {
+    position: fixed; left: 0; right: 0; bottom: 0; height: 26px; line-height: 26px;
+    text-align: center; font-size: 13px; font-weight: bold;
+    background: #b00020; color: #fff;
+  }
+  #status.done { background: #1b7f3b; }
+</style>
+</head>
+<body>
+<div id="scroller">
+  <div id="pages"></div>
+  <div id="end">&mdash; End of syllabus &mdash;</div>
+</div>
+<div id="status">Keep scrolling: 0% read</div>
+
+<script>
+  var PAGE_COUNT = 15;   // page-01.png ... page-15.png in this folder
+
+  var pages = document.getElementById("pages");
+  for (var i = 1; i <= PAGE_COUNT; i++) {
+    var img = document.createElement("img");
+    img.src = "page-" + (i < 10 ? "0" + i : i) + ".png";
+    img.alt = "Syllabus page " + i;
+    pages.appendChild(img);
+  }
+
+  // MATLAB calls setup() once the uihtml component is ready
+  function setup(htmlComponent) {
+    var scroller = document.getElementById("scroller");
+    var status = document.getElementById("status");
+    var imgs = pages.getElementsByTagName("img");
+    var done = false;
+
+    function allLoaded() {
+      for (var k = 0; k < imgs.length; k++) {
+        if (!imgs[k].complete || imgs[k].naturalHeight === 0) { return false; }
+      }
+      return true;
+    }
+
+    scroller.addEventListener("scroll", function () {
+      if (done) { return; }
+      var range = scroller.scrollHeight - scroller.clientHeight;
+      var frac = range > 0 ? scroller.scrollTop / range : 0;
+      // only count the bottom once every page has loaded and is laid out at
+      // full size (the view can briefly be tiny while the window is opening)
+      var laidOut = allLoaded() && scroller.clientHeight > 100 &&
+                    range > 3 * scroller.clientHeight;
+      if (laidOut && scroller.scrollTop >= range - 20) {
+        done = true;
+        status.textContent = "End of syllabus reached. Click the button below to continue.";
+        status.className = "done";
+        htmlComponent.Data = { reachedEnd: true };
+      } else {
+        status.textContent = "Keep scrolling: " + Math.min(99, Math.floor(frac * 100)) + "% read";
+      }
+    });
+  }
+</script>
+</body>
+</html>

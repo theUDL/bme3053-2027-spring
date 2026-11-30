@@ -1,13 +1,43 @@
-# Python-generated files
-__pycache__/
-*.py[oc]
-build/
-dist/
-wheels/
-*.egg-info
-.ipynb_checkpoints/
+# macOS
 .DS_Store
 
-# Virtual environments
-.venv
+# Matlab temporary files
+*.asv
 
+# Pledge picture saved by HW 1.0 when the pledge window is closed
+assignments/HW1/HW1_0_Pledge_*.png
+# Homework run outputs (saved next to each homework file)
+assignments/*/HW*_20??-??-??_*.pdf
+assignments/*/*_history.csv
+assignments/*/hw3_vitals.mat
+assignments/*/hw3_map.txt
+# Scripts students write themselves in HW 4.1
+assignments/HW4/hw4_dose.m
+assignments/HW4/hw4_drip.m
+# Functions and the flowchart picture students make themselves in HW 6.1
+assignments/HW6/hw6_map.m
+assignments/HW6/my_bisection.m
+assignments/HW6/my_newton.m
+assignments/HW6/hw6_flowchart.png
+assignments/HW6/hw6_flowchart.jpg
+assignments/HW6/hw6_o2_curve.png
+# Functions students write themselves in HW 7.1
+assignments/HW7/hw7_map.m
+assignments/HW7/hw7_summary.m
+assignments/HW7/hw7_clean.m
+# The linear solver students write in HW 7.1 (solutions of later homeworks may write their own copy)
+assignments/*/gauss_solve.m
+# Files students make themselves in HW 8 (8.0 exercises, 8.1 debugging, the competition repo)
+assignments/HW8/ch4/
+assignments/HW8/hw8_quadratic.m
+assignments/HW8/hw8_counter.m
+assignments/HW8/hw8_entry.m
+assignments/HW8/hw8_competition/
+# Image students save themselves in HW 11.1
+assignments/HW11/hw11_gray.png
+# Functions and the figure students make themselves in HW 12.1 and 12.2
+assignments/HW12/hw12_regimen.m
+assignments/HW12/hw12_dose_adjust.m
+assignments/HW12/hw12_kidney.png
+assignments/HW12/hw12_gauss_seidel.m
+assignments/HW12/hw12_adaptive_simpson.m

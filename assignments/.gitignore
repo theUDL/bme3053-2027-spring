@@ -1,0 +1,7 @@
+# Checker test scripts and worked copies: they contain every answer.
+# build_check writes test_<homework>.m next to each homework.
+test_*.m
+test.m
+
+# Made by HW 1.1 when it is run
+cat_copy/
