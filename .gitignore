@@ -17,6 +17,7 @@ assignments/HW4/hw4_drip.m
 # Functions and the flowchart picture students make themselves in HW 6.1
 assignments/HW6/hw6_map.m
 assignments/HW6/my_bisection.m
+assignments/HW6/my_bisection_opt.m
 assignments/HW6/my_newton.m
 assignments/HW6/hw6_flowchart.png
 assignments/HW6/hw6_flowchart.jpg
@@ -41,3 +42,12 @@ assignments/HW12/hw12_dose_adjust.m
 assignments/HW12/hw12_kidney.png
 assignments/HW12/hw12_gauss_seidel.m
 assignments/HW12/hw12_adaptive_simpson.m
+
+# Python bytecode
+__pycache__/
+
+# Office lock files
+~$*
+
+# HW 8 competition results (student names)
+instructor/competition/hw8_results_*.csv

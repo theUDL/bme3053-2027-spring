@@ -31,3 +31,6 @@
 *.pdf binary
 *.png binary
 *.xlsx binary
+*.edf binary
+*.mp3 binary
+*.wav binary

@@ -36,6 +36,10 @@ find its data or its checker, and MATLAB will say that it cannot find the course
 You can also set MATLAB up yourself at any time: go to the `bme3053-2027-spring` folder and type `activate`
 in the Command Window.
 
+**Chapter homework (HW n.0) PDFs:** each starter script ends with a `%% Submit` section that calls
+`submit_pdf`. Press **Run** and it saves a PDF of your script, with its output and figures, next to the script.
+Upload that PDF to Canvas.
+
 ## Every week: get the new files
 
 With `bme3053-2027-spring` as your current folder in MATLAB, type this in the Command Window:
