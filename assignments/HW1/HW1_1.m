@@ -260,7 +260,7 @@ counter_4bit = mod(15 + 1, 2^4)      % hardware wrap-around: keep only the lowes
 brighter = uint8(250) + uint8(10)    % MATLAB saturates at intmax('uint8')
 biggest_int16 = intmax('int16')
 %%
-%[text] ## Your turn
+%[text] # Your turn
 %[text] **F7.** An infusion pump counts drops from 0 to 5000 during one infusion. What is the smallest number of bits its drop counter needs?
 F7_bits_drops = NaN
 %%

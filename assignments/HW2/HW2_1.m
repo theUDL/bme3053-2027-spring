@@ -7,7 +7,7 @@ clear; close all; clc;
 course_setup;   % finds your course folder and sets MATLAB up
 %%
 %[text] ## A. Variables and assignment
-%[text] ### Read
+%[text] # Read
 %[text] A program has to remember values while it runs: a patient's weight, a running total, the result of a calculation. A **variable** is a named place in the computer's memory that holds one value. You choose the name, and MATLAB takes care of finding the memory.
 %[text] You create a variable by giving it a value. The first time MATLAB sees a new name on the left of an `=`, it sets aside memory for that name and stores the value there. From then on the name is listed in the Workspace with its current value.
 %[text] The line that does this is called an **assignment statement**, and it always has the form `variable = expression`. MATLAB handles it in the same order every time:
@@ -21,7 +21,7 @@ course_setup;   % finds your course folder and sets MATLAB up
 patient_age = 34;
 age_next_year = patient_age + 1
 %%
-%[text] ## Your turn
+%[text] # Your turn
 %[text] **A1.** A patient is prescribed 250 mg of amoxicillin. Store that in `dose_mg` without printing it.
 dose_mg = NaN;
 %%
@@ -34,7 +34,7 @@ A3 = "";
 %[text] **A4.** In lecture we asked whether `y` and `Y` are the same variable. Type `Dose_mg` (capital D) in the Command Window and press Enter. What happens, and why?
 A4 = "";
 %%
-%[text] ### Read
+%[text] # Read
 %[text] You can choose almost any name for a variable, but MATLAB has a few rules:
 %[text] - A name starts with a letter.
 %[text] - After the first letter it contains only letters, digits and underscores `_`. No spaces, hyphens or other symbols.
@@ -54,7 +54,7 @@ valid_names = NaN
 A6 = "";
 %%
 %[text] ## B. The equals sign does not mean "equals"
-%[text] ### Read
+%[text] # Read
 %[text] In mathematics, `=` states a fact: the two sides are the same. In MATLAB, `=` is an instruction: work out the right side, then store the result in the variable on the left. It is called the **assignment operator**, and many programmers read it aloud as "gets". Some other languages write it as an arrow pointing left for exactly this reason.
 %[text] Because the right side is worked out first, the same variable can appear on both sides. MATLAB reads the variable's current value, uses it in the calculation, and then overwrites the variable with the result. The old value is gone. This is how programs count, keep running totals and update measurements.
 %[text]{"align":"center"} ![](text:image:2b02)
@@ -63,7 +63,7 @@ A6 = "";
 steps = 4000;
 steps = steps + 500
 %%
-%[text] ## Your turn
+%[text] # Your turn
 %[text] **B1.** A cell culture starts with 1000 cells and doubles three times. Predict the final value of `cells`, then run the section.
 B1_prediction = NaN;
 cells = 1000;
@@ -90,12 +90,12 @@ drug_b_mg = drug_a_mg;
 drug_a_mg = 10;
 drug_b_mg
 %%
-%[text] ### Read
+%[text] # Read
 %[text] The statement `drug_b_mg = drug_a_mg` copied the value that `drug_a_mg` held at that moment. After the copy, the two variables have nothing to do with each other. Changing one later does not touch the other.
 %[text]{"align":"center"} ![](text:image:2c03)
 %[text] This is the biggest difference from mathematics. In mathematics, b = a is a relationship that stays true. In MATLAB it is an action that happens once, when that line runs, and leaves no link behind.
 %[text] MATLAB runs statements from top to bottom, one at a time, and each statement uses the values the variables hold at that moment. That is why the order of your statements matters.
-%[text] ## Your turn
+%[text] # Your turn
 %[text] **C2.** Now compare C1 with a calculation. Run this section. Then change 180 to 200 and run the section again: `patient_kg` changes too. In C1, `drug_a_mg` changed and `drug_b_mg` did not. What is the difference between the two situations? (Hint: which lines ran again after the change?)
 patient_lb = 180;
 patient_kg = patient_lb * 0.4536
@@ -112,9 +112,9 @@ systolic
 diastolic
 %%
 %[text] ## D. Swapping two values
-%[text] ### Read
+%[text] # Read
 %[text] An assignment overwrites whatever the variable held before. Unless that old value was saved somewhere else first, it is gone for good. Exchanging the values of two variables is the classic place where this causes a bug.
-%[text] ## Your turn
+%[text] # Your turn
 %[text] A technician typed two knee flexion angles into the wrong variables: the left knee should be 90 degrees and the right knee 135. The values need to be swapped.
 %[text] **D1.** Here is a first attempt. Predict what each variable holds at the end, then run the section.
 D1_left_prediction = NaN;
@@ -129,7 +129,7 @@ right_knee_deg
 %[text] **D2.** What went wrong? Which value was lost, and on which line did it disappear?
 D2 = "";
 %%
-%[text] ### Read
+%[text] # Read
 %[text] Think of swapping the contents of two full glasses. You cannot do it with only the two glasses; you need a third, empty one. Pour the first glass into the spare, pour the second into the first, then pour the spare into the second.
 %[text] A **temporary variable** is the spare glass. Copy one value into it before that value is overwritten, and use the saved copy at the end.
 %[text]{"align":"center"} ![](text:image:2d04)
@@ -142,7 +142,7 @@ left_knee_deg
 right_knee_deg
 %%
 %[text] ## E. Building a calculation from several statements
-%[text] ### Read
+%[text] # Read
 %[text] Most real calculations are easier to write, read and check as a chain of short statements, where each one stores an intermediate result in a well-named variable and the next one uses it. If the final answer looks wrong, you can look at each intermediate value in the Workspace and find the step that went wrong. If the whole calculation is squeezed into one long line, only the final answer is stored, so there are no intermediate values to look at. The second example below shows the difference.
 %[text] A good name says what the value is and what unit it is in, so `weight_kg` is better than `w`.
 %[text] ### Example
@@ -160,7 +160,7 @@ body_height_m = 74 * 0.0254;
 bmi_in_steps = body_mass_kg / body_height_m^2
 %[text] Both versions give the same BMI. After the one-line version the Workspace holds only `bmi_one_line`. If that number looked wrong, you could not tell whether the weight conversion, the height conversion or the division was at fault. The version in steps also leaves `body_mass_kg` (81.6) and `body_height_m` (1.88) in the Workspace, so you can check each step on its own.
 %%
-%[text] ## Your turn
+%[text] # Your turn
 %[text] **E1.** Over one day a patient receives 1500 mL of IV fluid and drinks 800 mL. Compute the total from the two variables.
 iv_ml = 1500;
 oral_ml = 800;
@@ -180,7 +180,7 @@ reading_c = 38.1;
 reading_c
 %%
 %[text] ## F. Built-in functions
-%[text] ### Read
+%[text] # Read
 %[text] Writing code is like writing a recipe: a list of steps that are carried out in order, from top to bottom. A **function** is a recipe that has been saved under a name, so that it can be used over and over again without writing out its steps each time. MATLAB comes with thousands of recipes already saved. These are its **built-in functions**, and later in the course you will save recipes of your own.
 %[text] You **call** a function by writing its name followed by its inputs in parentheses; the inputs are the ingredients. The function gives back a result, which you can store in a variable like any other value. When a function takes more than one input, the inputs are separated by commas.
 %[text]{"align":"center"} ![](text:image:2f05)
@@ -197,7 +197,7 @@ two_places = round(x, 2)
 rounded_up = ceil(x)
 rounded_down = floor(x)
 %%
-%[text] ## Your turn
+%[text] # Your turn
 %[text] **F1.** The syringe is marked every 0.1 mL. Use `round` to round `drug_volume_ml` from E2 to one decimal place.
 volume_rounded_ml = NaN
 %%
@@ -205,12 +205,12 @@ volume_rounded_ml = NaN
 vials_opened = NaN
 vials_emptied = NaN
 %%
-%[text] ### Read
+%[text] # Read
 %[text] MATLAB has thousands of functions and nobody memorizes them. Two commands look a function up for you: `help` and `doc`, each followed by the function's name.
 %[text] **F3.** Type `help round` in the Command Window, then type `doc round`. What is the difference between `help` and `doc`? When would you use each?
 F3 = "";
 %%
-%[text] ### Read
+%[text] # Read
 %[text] Angles can be measured in degrees or in radians, where a half turn is 180 degrees or pi radians. MATLAB has two families of trigonometric functions, and using the wrong one is one of the most common mistakes in engineering code:
 %[text] - `sin`, `cos` and `tan` expect the angle in **radians**.
 %[text] - `sind`, `cosd` and `tand` expect the angle in **degrees**.
@@ -226,7 +226,7 @@ sine_c = sin(pi)
 %[text] Why is `sine_a` nowhere near 0? And why do you think `sine_c` is tiny but not exactly 0? Answer before you read on.
 F4 = "";
 %%
-%[text] ### Read
+%[text] # Read
 %[text] MATLAB prints very small and very large numbers in scientific notation: `1.2246e-16` means 1.2246 times 10 to the power of -16, which is 0.00000000000000012246.
 %[text] A computer stores each number with about 16 significant digits. The digits of pi go on forever, so the stored value of `pi` is very slightly off, and results that should be exactly 0 can come out as something like `1e-16` instead. This is called **round-off error**. Treat a value that small as zero, and never test whether a calculated number is exactly equal to another.
 %[text] Three more functions you will need below: `sqrt(x)` gives the square root, `abs(x)` gives the size of a number without its sign, and `sign(x)` gives 1 for a positive number, -1 for a negative number and 0 for zero.
@@ -245,7 +245,7 @@ error_direction = NaN
 %[text] What does the value of `error_direction` tell you about the meter?
 F6 = "";
 %%
-%[text] ### Read
+%[text] # Read
 %[text] A few names have a value before you type anything. They are built-in functions with no inputs, so they act as constants:
 %[text] - `pi` is 3.14159..., stored to about 16 digits.
 %[text] - `eps` is about 2.2e-16, the gap between 1 and the next number MATLAB can store. It tells you how large round-off errors like the one in F4 can be.
@@ -267,7 +267,7 @@ lesion_area_bad_mm2 = pi * radius_mm^2
 clear pi      % deletes the variable called pi, so the built-in pi is back
 lesion_area_mm2 = NaN
 %%
-%[text] ### Read
+%[text] # Read
 %[text] Very large and very small numbers are typed in **scientific notation**, with the letter `e` meaning "times 10 to the power of". `2.5e-3` is 2.5 x 10^-3, which is 0.0025, and `6.02e23` is 6.02 x 10^23. There is no space inside the number, and this `e` has nothing to do with the number e = 2.718... (that one is `exp(1)`).
 %[text] When MATLAB prints a number, it chooses the layout. A number of ordinary size is shown with up to 4 decimals; a very large or very small one is shown in scientific notation, such as `6.0200e+23`. The stored value is the same either way; only the display changes. `format long` shows about 15 digits, and `format short` goes back to the default.
 %[text] ### Example
@@ -280,7 +280,7 @@ format short
 %[text] **F8.** A daily vitamin B12 tablet contains 2.5e-3 mg of cyanocobalamin, whose molar mass is 1355 g/mol. How many molecules is that? Convert the dose to grams (1 g = 1000 mg), divide by the molar mass to get moles, then multiply by Avogadro's number, 6.02e23. Type the numbers in scientific notation, and look at how MATLAB prints the answer.
 b12_molecules = NaN
 %%
-%[text] ### Read
+%[text] # Read
 %[text] `round`, `ceil` and `floor` have a fourth relative, `fix(x)`, which simply cuts off the decimals. That always moves the number **toward zero**. For a positive number `fix` gives the same answer as `floor`; for a negative number it gives the same answer as `ceil`, because for a negative number "toward zero" means up. On negative numbers the four functions can give different answers, so think about which one you mean whenever a value can drop below zero, such as a change from a baseline or a measurement error.
 %[text]{"align":"center"} ![](text:image:2f09)
 %[text] ### Example
@@ -291,7 +291,7 @@ neg_rounded = [round(neg_value) ceil(neg_value) floor(neg_value) fix(neg_value)]
 temp_change_c = -2.6;
 change_rounded = NaN
 %%
-%[text] ### Read
+%[text] # Read
 %[text] Divide 17 by 5 and you get 3 whole fives, with 2 left over. That left-over part is the **remainder**. Two functions compute it, `rem(a, b)` and `mod(a, b)`, and when both numbers are positive they always agree: `rem(17, 5)` and `mod(17, 5)` are both 2.
 %[text] They differ only when the first number is negative, because there are two ways to measure what is left over. Take -7 and 3:
 %[text] - `rem(-7, 3)` is -1. It measures from -6, the multiple of 3 on the side of zero, and -7 is 1 below that. The answer has the same sign as the first number.
@@ -309,7 +309,7 @@ angle_wrapped_deg = mod(370, 360)
 hour_rem = NaN
 hour_mod = NaN
 %%
-%[text] ### Read
+%[text] # Read
 %[text] Simulations, games and study designs need **random numbers**. Three functions make them:
 %[text] - `rand(m, n)` gives an m-by-n array of decimals spread evenly between 0 and 1.
 %[text] - `randi([a b], m, n)` gives an m-by-n array of whole numbers from `a` to `b`, each one equally likely.
@@ -317,7 +317,7 @@ hour_mod = NaN
 %[text]{"align":"center"} ![](text:image:2f11)
 %[text] Careful: with a single input, `rand(4)` makes a 4-by-4 **matrix**. Ask for a row with `rand(1, 4)`.
 %[text]{"align":"center"} ![](text:image:2f12)
-%[text] ### Read
+%[text] # Read
 %[text] **These numbers are not really random.** A computer cannot roll dice. It can only follow instructions, and following the same instructions gives the same result every time. A random number generator is a fixed formula that takes one number and calculates the next one from it, again and again. The numbers look random: you cannot guess the next one by looking at the list, and they pass statistical tests for randomness. But nothing about them is left to chance, so they are called **pseudorandom** numbers.
 %[text] The number the formula starts from is the **seed**. Because every number is calculated from the one before it, the seed decides the whole list: the same seed always gives the same numbers in the same order. `rng(seed)` sets the seed. MATLAB uses the same seed every time it starts, so without an `rng` line the first `rand` of a new session always gives the same "random" number.
 %[text]{"align":"center"} ![](text:image:2f13)
@@ -333,7 +333,7 @@ normal_example = randn(1, 3)
 rng(3);
 audit_files = NaN
 %%
-%[text] ### Read
+%[text] # Read
 %[text] A few functions work with whole numbers:
 %[text] - `isprime(n)` gives 1 (true) when `n` is a prime number and 0 when it is not. `primes(n)` lists every prime up to `n`.
 %[text] - `gcd(a, b)` is the **greatest common divisor**, the largest whole number that divides both `a` and `b`.
@@ -348,7 +348,7 @@ common_multiple = lcm(4, 10)      % events every 4 days and every 10 days meet e
 %[text] **F12.** A patient takes one drug every 6 hours and a second drug every 8 hours, and both were first given at midnight. Use `lcm` to find after how many hours the two drugs are next due at the same time.
 doses_coincide_h = NaN
 %%
-%[text] ### Read
+%[text] # Read
 %[text] `exp(x)` gives e to the power x (e = 2.718...). After an IV injection the body clears a drug at a rate proportional to how much is left, so the blood concentration falls exponentially: C(t) = (dose / V) e^(-k t), where V is the volume the drug spreads into (L) and k is the elimination rate (per hour).
 %[text]{"align":"center"} ![](text:image:2f15)
 %[text] **Thread (drug dosing):** this drug model comes back all semester. Here you compute one concentration at one time; in Homework 3.1 you compute a whole curve, and by Homework 12.1 you design a dosing schedule with it.
@@ -359,10 +359,10 @@ k_per_h = 0.173;
 C_6h = NaN
 %%
 %[text] ## G. Reading error messages
-%[text] ### Read
+%[text] # Read
 %[text] An error message is MATLAB telling you which line it could not carry out, and why. Read the message itself before you change anything; it usually names the exact problem.
 %[text] The message you will see most often is "Unrecognized function or variable". It means MATLAB met a name it does not know. Either the name is misspelled, or its capital letters are wrong, or the variable has not been given a value yet.
-%[text] ## Your turn
+%[text] # Your turn
 %[text] Every line below is broken on purpose. Work through them one at a time: delete the `%` at the start of a line, run the section, read the red error message, then fix the line so that it runs. Only then move on to the next line.
 % 72 = resting_rate_bpm;
 % tablets = tablets + 1;
