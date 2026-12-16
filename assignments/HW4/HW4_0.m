@@ -201,10 +201,13 @@ what_they_got = NaN
 what_they_wanted = NaN
 D2 = "";
 %%
-%[text] **D3.** Where is the ankle? Treat the leg as two straight segments: the thigh (0.45 m) and the shank (0.42 m). Measured from straight down, the thigh points at the hip angle and the shank at (hip angle - knee angle). With the hip at (0, 0), x forward and y up, the ankle is at
-%[text] x = 0.45 sin(hip) + 0.42 sin(hip - knee),   y = -0.45 cos(hip) - 0.42 cos(hip - knee).
+%[text] **D3.** Where is the ankle during a stride? The motion-capture system measured only the joint **angles**, not where the ankle is. You already have them: the `load` line at the top of this section put `hip_deg` and `knee_deg` (one value per sample, in degrees) in the Workspace. You do **not** need to calculate any angles. Your job is to use `hip_deg` and `knee_deg` to calculate where the ankle is at every sample.
+%[text] Treat the leg as two straight segments, the thigh (0.45 m) and the shank (0.42 m), as in the picture. Measured from straight down, the thigh points at the hip angle and the shank at (hip angle - knee angle). With the hip at (0, 0), x forward and y up, the ankle is at
+%[text] x = 0.45 sin(hip) + 0.42 sin(hip - knee),   y = -0.45 cos(hip) - 0.42 cos(hip - knee)
+%[text] where hip is `hip_deg` and knee is `knee_deg`. (Each segment moves the end point forward by its length times sin of its angle, and down by its length times cos.)
 %[text]{"align":"center"} ![](text:image:4d02)
-%[text] Calculate `ankle_x` and `ankle_y` for every sample (in metres; the angles are in degrees). Then plot `ankle_y` against `ankle_x` with `axis equal`, a title and labels. The shape is the path the ankle draws during one stride.
+%[text] 1. Calculate `ankle_x` and `ankle_y` from `hip_deg` and `knee_deg` with the formula above, in metres. The angles are in degrees: which sine and cosine do you need? One line each calculates every sample at once.
+%[text] 2. Plot `ankle_y` against `ankle_x` with `axis equal`, a title and labels. The shape is the path the ankle draws during one stride. \
 ankle_x = NaN;
 ankle_y = NaN;
 clf
