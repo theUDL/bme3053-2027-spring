@@ -206,7 +206,7 @@ D2 = "";
 %[text] x = 0.45 sin(hip) + 0.42 sin(hip - knee),   y = -0.45 cos(hip) - 0.42 cos(hip - knee)
 %[text] where hip is `hip_deg` and knee is `knee_deg`. (Each segment moves the end point forward by its length times sin of its angle, and down by its length times cos.)
 %[text]{"align":"center"} ![](text:image:4d02)
-%[text] 1. Calculate `ankle_x` and `ankle_y` from `hip_deg` and `knee_deg` with the formula above, in metres. The angles are in degrees: which sine and cosine do you need? One line each calculates every sample at once.
+%[text] 1. Calculate `ankle_x` and `ankle_y` from `hip_deg` and `knee_deg` with the formula above, in meters. The angles are in degrees: which sine and cosine do you need? One line each calculates every sample at once.
 %[text] 2. Plot `ankle_y` against `ankle_x` with `axis equal`, a title and labels. The shape is the path the ankle draws during one stride. \
 ankle_x = NaN;
 ankle_y = NaN;
@@ -281,8 +281,6 @@ E5b = "";
 %[text] ## F. Wrap up
 %[text] **F1.** What was the most confusing part of this homework?
 F1 = "";
-%[text] **F2.** About how many minutes did it take you in total?
-minutes_spent = NaN;
 %%
 %[text] ## Check and submit
 %[text] Press **Run** to run the whole file from top to bottom. The line below checks your answers and lists each one as correct, wrong or blank.

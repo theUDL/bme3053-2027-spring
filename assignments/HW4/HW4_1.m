@@ -10,10 +10,10 @@ course_setup;   % finds your course folder and sets MATLAB up
 %%
 %[text] ## A. Scripts
 %[text]
-%[text] A **script** is a list of statements saved in a file whose name ends in `.m`. When the script runs, MATLAB carries out the statements one line at a time, from top to bottom, exactly as if you had typed them in the Command Window. This homework file is a script. So is `activate.m`, which the line above just ran.
+%[text] A **script** is a list of statements saved in a file whose name ends in `.m`. When the script runs, MATLAB carries out the statements one line at a time, from top to bottom, exactly as if you had typed them in the Command Window. This homework file is a script. So is `activate.m`, a script we wrote for this course: it is **not** part of MATLAB, and you will not find it in MATLAB's documentation. The `course_setup` line at the top of this file runs it.
 %[text] There are two ways to run a script:
 %[text] - Open it in the Editor and press **Run**.
-%[text] - Type its name, **without the** `.m`, in the Command Window or inside another script. MATLAB can only find the file if it is in the current folder or in a folder on the path. `activate` puts every course folder on the path for you. \
+%[text] - Type its name, **without the** `.m`, in the Command Window or inside another script. MATLAB can only find the file if it is in the current folder or in a folder on the path. Our `activate` script puts every course folder on the path for you. \
 %[text] The point of a script is that you can change one number and run everything again without retyping the rest. Use a comment (`%`) to switch a line off without deleting it. This is called **commenting out** a line.
 %[text] Three rules for naming a script:
 %[text] - The same rules as a variable name: letters, numbers and underscores, starting with a letter, with no spaces.
@@ -23,8 +23,9 @@ course_setup;   % finds your course folder and sets MATLAB up
 %[text] # Your turn
 %[text] **A1.** Make your first script.
 %[text] - On the **Home** tab click **New Script**. Save the empty file straight away in this week's folder, `assignments/HW4`, with the name `hw4_dose.m`.
-%[text] - Type the four lines below into it and save. A drug is given at 15 mg for every kg of body weight. \
+%[text] - Type the lines below into it, including the **empty line** under the first comment, and save. A drug is given at 15 mg for every kg of body weight. \
 %[text] `% hw4_dose: drug dose for one patient`
+%[text] *(leave this line empty)*
 %[text] `weight_kg = 70;`
 %[text] `dose_per_kg = 15;`
 %[text] `dose_mg = weight_kg * dose_per_kg`
@@ -40,6 +41,7 @@ dose_after_edit = NaN       % change NaN to dose_mg
 %[text] A script does not have a private memory. It reads and writes the same Workspace as the Command Window. Two things follow from that:
 %[text] - A script can use variables that were made **before** it ran, even though the script itself never creates them.
 %[text] - Every variable a script makes or changes is still there **after** it finishes. \
+%[text] Think of a script as a recipe in a cookbook: you write it once and use it again and again. But the recipe does not come with its own kitchen. It cooks with whatever is already on the counter (the Workspace), and whatever it makes is left on the counter when it finishes.
 %[text] So a script can be a reusable step: set the inputs, run the script, read the results. Running it again carries on from where the last run stopped.
 %[text] (A script can also run another script, simply by naming it. That works, but it soon gets hard to tell which script changed which variable. Functions, which come later in the course, solve that problem.)
 %[text] # Your turn
@@ -64,14 +66,14 @@ bag_after_3 = bag_ml
 %[text] **A4.** Look in the Workspace. There is a variable called `given_ml`, but this homework file never creates it. Where did it come from, and what does that tell you about scripts and the Workspace?
 A4 = "";
 %%
-%[text] **A5.** In the Command Window type `clear rate_ml_hr` and then `hw4_drip`. What did MATLAB say, and why? (Press **Run** on this file afterwards to put everything back.)
+%[text] **A5.** In the Command Window type `clear rate_ml_hr` and then `hw4_drip`. What did MATLAB say, and why? (You do not need to put `rate_ml_hr` back: the A2 section sets it again every time you run this file.)
 A5 = "";
 %%
 %[text] ### More about comments
 %[text] A `%` turns the rest of one line into a comment. Three more comment tools are worth knowing:
 %[text] - **Block comments.** To switch off several lines at once, put `%{` on a line of its own above them and `%}` on a line of its own below them. Everything in between is skipped. (The two markers must be alone on their lines.) The **Comment** and **Uncomment** buttons on the Editor tab do the same job by adding or removing a `%` on every selected line.
 %[text] - **Code sections.** A line that starts with `%%` begins a new section. Click inside a section and press **Ctrl+Enter** (**Cmd+Enter** on a Mac), or click **Run Section**, to run only that section. This homework is split into sections that way, which is why you can work on one question without running everything above it.
-%[text] - **Help text.** The comment lines at the very top of a script are its help text: `help hw4_dose` prints them in the Command Window. That is why each script in this homework starts with a comment line that says what it does. \
+%[text] - **Help text.** The first block of comment lines at the very top of a script is its help text: `help hw4_dose` prints them in the Command Window. The block ends at the first empty line or line of code. That is why each script in this homework starts with a comment line that says what it does, and why `hw4_dose` has an empty line under it: without that line, the commented-out `% weight_kg = 70;` from A1 would become part of the help text. \
 %[text] ### Example
 dose_ex_mg = 100;
 %{
@@ -92,6 +94,15 @@ dose_ex_mg
 A6_time_min = NaN;
 A6_rate_exists = NaN;
 %%
+%[text] Now check your two answers. The lines below are the same as `hw4_flush.m`. Run this section and compare what it prints with what you wrote above.
+volume_ml = 10;
+%{
+volume_ml = 20;
+rate_ml_min = 5;
+%}
+time_min = volume_ml / 2
+rate_exists = exist('rate_ml_min', 'var')   % 1 if rate_ml_min is in the Workspace, 0 if not
+%%
 %[text] **A7.** In the Command Window type `help hw4_drip`. What does it print, and where in the file does that text come from?
 A7 = "";
 %%
@@ -104,7 +115,7 @@ A7 = "";
 %[text] - A **two-dimensional array**, or matrix, has rows and columns.
 %[text] - `v'` (an apostrophe) is the **transpose**: it turns a row into a column and a column into a row. \
 %[text] Three functions tell you how big an array is. `size(x)` gives the number of rows and columns, `numel(x)` gives the total number of elements, and `length(x)` gives the longest dimension, so it is mainly useful for vectors. `whos` lists every variable in the Workspace with its size.
-%[text] Arrays are what make MATLAB short to write. One statement such as `(temps_f - 32) * 5/9` converts every temperature in the array. Many other languages need a loop that visits the elements one by one.
+%[text] Arrays are what make MATLAB short to write. One statement such as `(temps_f - 32) * 5/9` converts every Fahrenheit temperature in the array to Celsius. Many other languages need a loop that visits the elements one by one.
 %[text] ### Example
 temperature = 90;
 temps_row = [88 90 91 86];
@@ -115,7 +126,7 @@ size_of_col = size(temps_col)
 flipped = temps_row'
 %%
 %[text] # Your turn
-%[text] **B1.** A nurse records a patient's oxygen saturation five times: 97, 95, 96, 92 and 94. Store the readings as a **row** array, then use the transpose to make a **column** array from it.
+%[text] **B1.** A nurse records a patient's oxygen saturation five times: 97, 95, 96, 92 and 94. Store the readings as a **row** array. Then make a **column** array from it with the transpose: type an apostrophe (`'`) straight after the name of the row array.
 spo2_row = NaN
 spo2_col = NaN
 %%
@@ -139,7 +150,10 @@ ward_numel = NaN
 %[text] **Writing** past the end is allowed. **Reading** past the end is an error, because there is nothing there to read. And positions start at 1: there is no element 0, to read or to write.
 %[text] **Deleting.** Assign `[]`, the **empty array**, to the elements you want to remove: `v(2) = []` removes the second element and everything after it moves up one place. `v(2:4) = []` removes three at once.
 %[text] An empty array is a real variable that has no elements: `length([])` is 0. That is not the same as `x = 0`, which holds one element, and not the same as `clear x`, which removes the variable altogether.
-%[text] **Joining.** Square brackets build an array out of other arrays. This is called **concatenation**. `[a, b]` puts `b` after `a` in the same row. `[a; b]` puts `b` under `a` as a new row, which only works when both have the same number of columns. `a = [a, b]` makes `a` itself longer.
+%[text] **Joining.** Square brackets build an array out of other arrays. This is called **concatenation**.
+%[text] 1. `[a, b]` puts `b` after `a` in the same row.
+%[text] 2. `[a; b]` puts `b` under `a` as a new row, which only works when both have the same number of columns.
+%[text] 3. `a = [a, b]` makes `a` itself longer. \
 %[text] ### Example
 bills = [90 95 70];
 bills(6) = 60
@@ -165,7 +179,7 @@ C2_prediction = "";
 clear fresh
 fresh(4) = 7
 %%
-%[text] **C3.** `temps = [8 5 6]`. How many of these three statements give an error? Decide first, then try each one in the Command Window.
+%[text] **C3.** `temps = [8 5 6]`. How many of these three statements give an error? Decide first, then try each one in the Command Window. Type `temps = [8 5 6]` again before each one, so that every statement starts from the same three elements.
 %[text] - (a) `temps(4) = 7`
 %[text] - (b) `x = temps(4)`
 %[text] - (c) `temps(0) = 7` \
@@ -174,7 +188,7 @@ C3_how_many_errors = NaN;
 %[text] Which ones, and why?
 C3 = "";
 %%
-%[text] **Thread (drug dosing):** in Homework 3.1 you computed a concentration curve with one formula on a whole array. Here the same kind of decay is built one step at a time (halving every hour is k = log(2) = 0.693 per hour), the way a loop will do it in Homework 5.1.
+%[text] **Thread (drug dosing):** in Homework 3.1 you computed a concentration curve with one formula on a whole array. Here the same kind of decay is built one step at a time (halving every hour is k = log(2) = 0.693 per hour). In Homework 5.1 a loop will do the repeating for you, so stay tuned!
 %[text] **C4.** Growing an array one step at a time. A drug's concentration in the blood halves every hour, starting from 80 mg/L. The section below stores the starting value and works out the next one. `n` counts the elements: adding 1 to it moves to the next free position, and `conc(n-1)` is the value before it.
 %[text] Copy the second line as many times as you need so that `conc` ends with **6** elements. (Yes, it is repetitive. Loops, later in the course, are the cure.)
 conc = 80;
@@ -185,10 +199,11 @@ n = n + 1;   conc(n) = conc(n-1) / 2;
 conc
 %%
 %[text] ### Reserving the space first: preallocation
-%[text] Growing an array is convenient, but it has a cost. Every time the array gets longer, MATLAB has to find a bigger piece of memory and copy all the old values into it. For 6 elements nobody notices. For a million, the program crawls.
+%[text] Growing an array is convenient, but it has a cost. Every time the array gets longer, MATLAB has to find a bigger piece of memory and copy all the old values into it. For 6 elements nobody notices. For a million, it is like traffic in Tampa.
 %[text] When you know how many elements you will end up with, make the array at its full size first and then fill it in. This is called **preallocation**. `zeros(1, n)` makes a row of `n` zeros and `zeros(n, 1)` makes a column. After that, assigning to an element replaces a zero and the array never changes size.
 %[text] Preallocation also catches mistakes. If you fill a preallocated array and a zero is left over at the end, you know you missed a step.
 %[text] Grow an array when you cannot know the final size beforehand. Preallocate whenever you can. It becomes a habit once you start writing loops.
+%[text] <u>**!!! ~~~ Preallocation is good practice, and will help speed up your code more often than not ~~~ !!!**</u>
 %[text] # Your turn
 %[text] **C5.** A culture starts with 500 bacteria and doubles every hour. Store the count at the start and after each of the next 4 hours, which is 5 values. This time **preallocate**: replace the `NaN` with a row of 5 zeros. Then copy the step line until every zero has been replaced.
 %[text] The line under your preallocation prints how many elements `cells` has before you fill it. It should print 5.
@@ -201,7 +216,7 @@ n = n + 1;   cells(n) = cells(n-1) * 2;
 
 cells
 %%
-%[text] **C6.** A step counter recorded a week of daily steps, but it was switched off on days 2 and 5 and stored 0. Work on the copy `steps_clean`: delete those two elements, then store how many days are left.
+%[text] **C6.** A step counter recorded a week of daily steps, but it was switched off on days 2 and 5 and stored 0. Work on the copy `steps_clean`: delete those two elements (can you do it in one line of code?), then store how many days are left.
 week_steps = [8200 0 9100 7600 0 10400 6900];
 steps_clean = week_steps;
 % C6: write your delete statement below this line
@@ -224,49 +239,80 @@ by_session = NaN
 %%
 %[text] ## D. Graphing
 %[text]
-%[text] MATLAB can do everything a graphing calculator, Excel or Desmos can, and the graph is made by code, so you can redraw it exactly whenever the data change.
+%[text] MATLAB can do everything a graphing calculator or Excel can, and the graph is made by code, so you can redraw it exactly whenever the data change. ***Plotting is the single best way to back up your claims and convey your hypothesis.***
 %[text] `plot(x, y)` needs two vectors **of the same length**. You get them in one of two ways: type both (measured data), or build `x` and calculate `y` from it (a formula).
-%[text] There are two ways to build `x` for a formula:
+%[text] There are two ways to build `x` for a formula (two means to the same end):
 %[text] - `first:step:last` when you care about the spacing: `0:0.1:20`.
 %[text] - `linspace(first, last, n)` when you care about the number of points: `linspace(0, 20, 50)` gives 50 evenly spaced values that include both ends. \
-%[text] ### Colour, marker and line style
+%[text] ### Color, marker and line style
 %[text] A third input to `plot` is a short piece of text that sets the look. Combine one letter or symbol from each list, in any order: `'r--'` is a red dashed line, `'ko'` is black circles with no line, `'b-s'` is a blue solid line with a square on each point.
-%[text] - **Colour:** `b` blue, `g` green, `r` red, `c` cyan, `m` magenta, `y` yellow, `k` black, `w` white.
-%[text] - **Marker:** `.` point, `o` circle, `x` cross, `+` plus, `*` star, `s` square, `d` diamond, `^` `v` `<` `>` triangles, `p` five-pointed star, `h` six-pointed star.
-%[text] - **Line:** `-` solid, `:` dotted, `-.` dash-dot, `--` dashed. Give a marker with no line style and the points are not joined. \
-%[text] For anything finer, add name and value pairs at the end: `plot(x, y, 'Color', [0 0.5 0.9], 'LineWidth', 2)`. The three numbers are the amounts of red, green and blue, each between 0 and 1.
+%[text] - **Color:**
+%[text]     - `b :` blue
+%[text]     - `g :` green
+%[text]     - `r :` red
+%[text]     - `c :` cyan
+%[text]     - `m :` magenta
+%[text]     - `y :` yellow
+%[text]     - `k :` black
+%[text]     - `w :` white
+%[text] - **Marker:**
+%[text]     - `. :` point
+%[text]     - `o :` circle
+%[text]     - `x :` cross
+%[text]     - `+ :` plus
+%[text]     - `* :` star
+%[text]     - `s :` square
+%[text]     - `d :` diamond
+%[text]     - `^` `v` `<` `> :` triangles
+%[text]     - `p :` five-pointed star
+%[text]     - `h :` six-pointed star
+%[text] - **Line:**
+%[text]     - `-  :` solid
+%[text]     - `:  :` dotted
+%[text]     - `-. :` dash-dot
+%[text]     - `-- :` dashed
+%[text]     - Give a marker with no line style and the points are not joined. \
+%[text] For anything finer, add name and value pairs at the end:
+%[text] `plot(x, y, 'Color', [0 0.5 0.9], 'LineWidth', 2)`
+%[text] The three numbers are the amounts of red, green and blue, each between 0 and 1.
 %[text] ### More than one curve
-%[text] - Put several x, y, style groups in one call: `plot(x, y1, 'r-', x, y2, 'b:')`.
+%[text] - Put several x, y, style groups in one call:
+%[text]     - `plot(x, y1, 'r-', x, y2, 'g--')`
 %[text] - Or use `hold on`, plot again, and finish with `hold off`. Without `hold on`, each new `plot` replaces the last one.
 %[text] - `clf` (clear figure) wipes the current figure so that you start with a blank one. \
 %[text] ### Saying what the graph shows
 %[text] - `title`, `xlabel` and `ylabel` add the text. Axis labels need units.
 %[text] - `legend('first', 'second')` names the curves in the order they were plotted. Add `'Location', 'northwest'` to move it. The locations are compass directions (`'north'`, `'southeast'`, ...), `'best'` lets MATLAB choose, and adding `outside`, as in `'eastoutside'`, puts the legend beside the axes instead of on top of the data.
 %[text] - Inside any label, `^{ }` makes a superscript and `_{ }` a subscript: `'kg/m^{2}'`, `'C_{max}'`. A backslash and a name gives a Greek letter or a symbol: `\mu`, `\alpha`, `\Delta`, `\pm`, `\leq`, `\circ`. `\bf` switches to bold and `\it` to italic.
-%[text] - For a full formula, MATLAB can use LaTeX, a typesetting language used throughout science: `ylabel('$$BMI = mass/height^2$$', 'Interpreter', 'latex')`. \
-%[text] You can also make plots without code: select a variable in the Workspace and open the **PLOTS** tab. That is fine for a quick look. For anything you hand in, write the code, so that the graph can be made again.
+%[text] - For a full formula, MATLAB can use LaTeX, a typesetting language used throughout science. Put the math between dollar signs and add `'Interpreter', 'latex'`. The title in the example below does this. \
+%[text] You can also make plots without code: select a variable in the Workspace and open the **PLOTS** tab. That is fine for a quick look. For anything you hand in, write the code, so that the graph can be made again (that's what computers are for!).
 %[text] ### Example
 angle = linspace(-2*pi, 2*pi);
-plot(angle, sin(angle), 'r-', angle, cos(angle), 'b:')
-title('Sine and cosine')
+plot(angle, sin(angle), 'r-', angle, cos(angle), 'g--')
+title('$\sin\theta$ and $\cos\theta$', 'Interpreter', 'latex')
 xlabel('Angle \theta (radians)')
 ylabel('Value')
 legend('sin \theta', 'cos \theta', 'Location', 'southwest')
 %%
 %[text] # Your turn
-%[text] **D1.** Use `numel` to find out how many points `linspace` makes when you do not give it a third input. Then make a vector of times from 0 to 24 hours with exactly 49 points (one every half hour).
-n_default = NaN
-t_hr = NaN;
-%%
-%[text] **Thread (drug dosing):** the same one-compartment model as in Homeworks 2.1 and 3.1, now for two drugs at once on one graph.
-%[text] **D2.** Two drugs are injected at time 0 and then cleared from the blood. Their concentrations in mg/L after t hours are:
+%[text] **Thread (drug dosing):** the same one-compartment model as in Homework 2.1 and 3.1, now for two drugs at once on one graph. Two drugs are injected at time 0 and then cleared from the blood. Their concentrations in mg/L after t hours are:
 %[text] - drug A: 100 e^(-0.2 t)
 %[text] - drug B: 60 e^(-0.05 t) \
-%[text] Calculate both for every time in `t_hr`. `exp(x)` is e to the power x, and it works on a whole array at once.
+%[text] D1 builds the times, D2 calculates the two concentrations and D3 draws the graph.
+%[text] **D1.** The graph should run from 0 to 24 hours with one point every half hour.
+%[text] - (a) How many points does `linspace` make when you do not give it a third input? Use `numel` to find out.
+%[text] - (b) How many points do you need from 0 to 24 hours, one every half hour? (Count both ends.) Make `t_hr` with `linspace` and that number of points.
+%[text] - (c) The colon operator, `first:step:last`, gives the same times. Make `t_colon` with it. The last line prints 1 if your two vectors match. \
+n_default = NaN
+t_hr = NaN;
+t_colon = NaN;
+same_times = isequal(t_hr, t_colon)
+%%
+%[text] **D2.** Calculate both concentrations for every time in `t_hr`. `exp(x)` is e to the power x (not 10 to the power x), and it works on a whole array at once.
 conc_a = NaN;
 conc_b = NaN;
 %%
-%[text] **D3.** Plot both concentrations against time on the same axes: drug A as a solid red line and drug B as a dashed blue line. Add a title, label both axes with units and add a legend that names the two drugs.
+%[text] **D3.** Plot both concentrations against time on the same axes: drug A as a solid red line and drug B as a dashed green line. Add a title, label both axes with units and add a legend that names the two drugs.
 %[text] The two lines at the bottom of the section look at your figure. The first counts the curves on it and should print 2. The second prints a 1 for each of the title, x label, y label and legend that it finds, so you want four 1s.
 clf
 % D3: write your plot commands below this line
@@ -275,7 +321,7 @@ ax = gca;
 d3_curves = numel(findobj(ax, 'Type', 'line'))
 d3_title_x_y_legend = [~isempty(ax.Title.String), ~isempty(ax.XLabel.String), ~isempty(ax.YLabel.String), ~isempty(ax.Legend)]
 %%
-%[text] **D4.** Look at your graph. Drug A starts higher but is cleared faster. After roughly how many hours do the two curves cross, and which drug has the higher concentration at 24 hours?
+%[text] **D4.** Look at your graph. Drug A starts higher but is cleared faster. (You can click on a curve to read off its values.) After roughly how many hours do the two curves cross, and which drug has the higher concentration at 24 hours?
 D4 = "";
 %%
 %[text] ### Several graphs in one figure
@@ -291,6 +337,7 @@ title('Cosine')
 %%
 %[text] # Your turn
 %[text] **D5.** Draw the two drugs in separate graphs, one **above** the other: drug A on top and drug B underneath. Give each one a title and axis labels. The last line counts the graphs in your figure and should print 2.
+%[text] You do not need `hold on` here. Each subplot is its own graph, and `hold on` only matters when you draw more than one curve on the same graph.
 clf
 % D5: write your subplot and plot commands below this line
 
@@ -430,7 +477,7 @@ B = [7 8; 9 10; 11 12];
 product = A * B
 %%
 %[text] # Your turn
-%[text] **F5.** `A` is 2-by-3 and `B` is 3-by-2. Predict the size of `B * A`, writing it as text such as "2 by 2". Then calculate it.
+%[text] **F5.** `A` is 2-by-3 and `B` is 3-by-2. Predict the size of `B * A`, writing it as text in the form "x by x". Then calculate it.
 F5_prediction = "";
 BA = NaN
 %%
@@ -449,9 +496,13 @@ counts = [250 120 60; 270 95 80; 180 140 40];
 prices = [12; 8; 45];
 income = NaN
 %%
-%[text] **F8.** Subtract the quarter 1 counts from the quarter 2 counts to see how each clinic changed. Then show that the identity matrix does nothing: multiply `counts` by the right identity matrix.
+%[text] **F8.** `counts` in F7 was the first quarter of the year. `counts_q2` below is the second quarter, laid out the same way: one row per clinic, and columns for blood tests, urine tests and X-rays.
+%[text] - (a) Subtract to find how much each clinic's count of each test went up (positive) or down (negative) from quarter 1 to quarter 2.
+%[text] - (b) For quarter 3 the lab manager plans 10% more blood tests, the same number of urine tests and 20% fewer X-rays. Multiplying by a diagonal matrix on the **right** scales each **column** by the number on its diagonal. Calculate the plan as `counts_q2` times `diag([1.1 1 0.8])`.
+%[text] - (c) If every number on that diagonal is 1, nothing changes: that diagonal matrix is the identity. Check it by multiplying `counts_q2` by the identity matrix of the right size. \
 counts_q2 = [265 130 55; 300 90 85; 175 150 48];
 counts_change = NaN
+counts_q3_plan = NaN
 counts_times_identity = NaN;
 %%
 %[text] **F9.** In F7, why does `counts * prices` work when `prices * counts` gives an error? Use the sizes of the two matrices in your answer.
@@ -464,11 +515,11 @@ F9 = "";
 %[text] - **Matrix must be square**, or **incorrect dimensions for matrix multiplication.** You wrote `^`, `*` or `/` where you meant the element-by-element `.^`, `.*` or `./`, or you multiplied in the wrong order.
 %[text] - **Unrecognized function or variable.** The variable has not been made yet, or its name is spelled differently. \
 %[text] # Your turn
-%[text] Each of the three commented lines below gives an error. Work through them one at a time: delete the `%` at the start of the line, run the section, read the message, then fix the line so that it runs.
+%[text] Each of the three commented lines below gives an error. Work through them one at a time: delete the `%` at the start of the line, run the section and read the message. Then fix the line so that it does what its comment says. (Making the error go away is not enough: the line also has to give the right answer.)
 x_dbg = 0:0.5:5;
-% y_dbg = x_dbg^2;
-% last_dbg = x_dbg(12);
-% income_dbg = prices * counts;
+% y_dbg = x_dbg^2;               % meant: each element squared
+% last_dbg = x_dbg(12);          % meant: the last element
+% income_dbg = prices * counts;  % meant: each clinic's income (F7)
 %%
 %[text] **G1.** Pick one of the three errors. What was MATLAB telling you, and how did you fix it?
 G1 = "";
@@ -486,8 +537,6 @@ G2 = "";
 %[text] ## H. Wrap up
 %[text] **H1.** What was the most confusing part of this homework?
 H1 = "";
-%[text] **H2.** About how many minutes did it take you in total?
-minutes_spent = NaN;
 %%
 %[text] ## Check and submit
 %[text] Press **Run** to run the whole file from top to bottom. The line below checks your answers and lists each one as correct, wrong or blank.

@@ -375,8 +375,6 @@ G1 = "";
 %[text] ## H. Wrap up
 %[text] **H1.** What was the most confusing part of this homework?
 H1 = "";
-%[text] **H2.** About how many minutes did it take you?
-minutes_spent = NaN;
 %%
 %[text] ## Check and submit
 %[text] Press **Run** to run the whole file from top to bottom. The line below checks your answers and lists each one as correct, wrong or blank.

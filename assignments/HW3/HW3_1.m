@@ -528,7 +528,7 @@ volumes_inv = inv(A_mix) * b_mix
 %%
 %[text] # Your turn
 %[text] **Thread (linear systems):** this is your first linear system. The same idea comes back as a three-compartment tracer system in Homework 4.0, which you later solve with your own solver (Homework 7.1), time (8.1) and test for trustworthiness (9.1).
-%[text] **I1.** A patient on tube feeding needs 70 g of protein and 2000 kcal per day from two feeds. Feed 1 has 40 g of protein and 1000 kcal per litre. Feed 2 has 60 g of protein and 2000 kcal per litre. Write the two equations on paper, then build `A_feed` and `b_feed` and solve for the litres of each feed.
+%[text] **I1.** A patient on tube feeding needs 70 g of protein and 2000 kcal per day from two feeds. Feed 1 has 40 g of protein and 1000 kcal per liter. Feed 2 has 60 g of protein and 2000 kcal per liter. Write the two equations on paper, then build `A_feed` and `b_feed` and solve for the liters of each feed.
 %[text] (Hint: write the system of linear equations out first)
 A_feed = NaN;
 b_feed = NaN;
@@ -560,8 +560,6 @@ J2 = "";
 %[text] ## K. Wrap up
 %[text] **K1.** What was the most confusing part of this homework?
 K1 = "";
-%[text] **K2.** About how many minutes did it take you in total?
-minutes_spent = NaN;
 %%
 %[text] ## Check and submit
 %[text] Press **Run** to run the whole file from top to bottom. The line below checks your answers and lists each one as correct, wrong or blank.
