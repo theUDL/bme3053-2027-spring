@@ -77,8 +77,10 @@ B2 = "";
 %%
 %[text] **B3.** An IV bag holds 1000 mL and 125 mL is infused every hour. Write one statement that lowers `bag_ml` by 125, with `bag_ml` on both sides of the `=`. Then repeat that statement so the section covers 3 hours in total.
 bag_ml = 1000;
-% write your statements below this line
+% write your statements between these lines
+% ------------------------------------------- %
 
+% ------------------------------------------- %
 bag_ml
 %%
 %[text] ## C. Assignment copies a value; it does not connect variables
@@ -136,8 +138,10 @@ D2 = "";
 %[text] **D3.** Write a swap that works, using a third variable called `temp_deg`. It takes three statements.
 left_knee_deg = 135;
 right_knee_deg = 90;
-% write your three statements below this line
+% write your three statements between these lines
+% ------------------------------------------- %
 
+% ------------------------------------------- %
 left_knee_deg
 right_knee_deg
 %%
@@ -175,8 +179,10 @@ drug_volume_ml = NaN
 %[text] **E3.** A thermometer is known to read 0.4 degrees too low. Write one statement that updates `reading_c` to the corrected value. Use both variables, and do not create a new variable.
 correction_c = 0.4;
 reading_c = 38.1;
-% write your statement below this line
+% write your statement between these lines
+% ------------------------------------------- %
 
+% ------------------------------------------- %
 reading_c
 %%
 %[text] ## F. Built-in functions

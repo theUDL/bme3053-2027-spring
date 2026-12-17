@@ -31,10 +31,12 @@ course_setup;   % finds your course folder and sets MATLAB up
 %[text] `dose_mg = weight_kg * dose_per_kg`
 %[text] - Click in the Command Window, type `hw4_dose` and press Enter. (Type `hw4` and press Tab to let MATLAB finish the name.) Write the dose it prints in `A1_first_output` below.
 %[text] - A second patient weighs 82 kg. In the script, comment out the `weight_kg = 70;` line and add a new line under it for 82 kg. Save the script.
-%[text] - In the section below, write the name of your script on the empty line so that this homework runs it, then change the last `NaN` to `dose_mg`. \
+%[text] - In the section below, write the name of your script between the dashed lines so that this homework runs it, then change the last `NaN` to `dose_mg`. \
 A1_first_output = NaN;      % the dose printed for the 70 kg patient
-% write the name of your script on the next line (no .m) to run it from here
+% write the name of your script between these lines (no .m) to run it from here
+% ------------------------------------------- %
 
+% ------------------------------------------- %
 dose_after_edit = NaN       % change NaN to dose_mg
 %%
 %[text] ### Scripts share the Workspace
@@ -53,14 +55,18 @@ dose_after_edit = NaN       % change NaN to dose_mg
 %[text] The section below sets the two inputs. Add one line that runs your script once.
 bag_ml = 1000;
 rate_ml_hr = 125;
-% A2: run hw4_drip once on the next line
+% A2: run hw4_drip once between these lines
+% ------------------------------------------- %
 
+% ------------------------------------------- %
 bag_after_1 = bag_ml
 %%
 %[text] **A3.** Predict what `bag_ml` will be after the script has run two **more** times. Then run it two more times below and check.
 A3_prediction = NaN;
-% A3: run hw4_drip two more times below this line
+% A3: run hw4_drip two more times between these lines
+% ------------------------------------------- %
 
+% ------------------------------------------- %
 bag_after_3 = bag_ml
 %%
 %[text] **A4.** Look in the Workspace. There is a variable called `given_ml`, but this homework file never creates it. Where did it come from, and what does that tell you about scripts and the Workspace?
@@ -170,8 +176,10 @@ stacked = [a; b]
 %[text] # Your turn
 %[text] **C1.** A patient's fasting glucose was 92, 105 and 99 mg/dL on three mornings. On the fourth morning it is 110. Add it by assigning to element 4.
 glucose = [92 105 99];
-% C1: write your statement below this line
+% C1: write your statement between these lines
+% ------------------------------------------- %
 
+% ------------------------------------------- %
 glucose
 %%
 %[text] **C2.** Predict what `fresh` looks like after the second line, then run the section. (`clear fresh` makes sure the variable does not exist beforehand.)
@@ -219,8 +227,10 @@ cells
 %[text] **C6.** A step counter recorded a week of daily steps, but it was switched off on days 2 and 5 and stored 0. Work on the copy `steps_clean`: delete those two elements (can you do it in one line of code?), then store how many days are left.
 week_steps = [8200 0 9100 7600 0 10400 6900];
 steps_clean = week_steps;
-% C6: write your delete statement below this line
+% C6: write your delete statement between these lines
+% ------------------------------------------- %
 
+% ------------------------------------------- %
 days_left = NaN
 %%
 %[text] **C7.** Type the number you expect for each length, then run the section and compare with what MATLAB prints.
@@ -315,8 +325,10 @@ conc_b = NaN;
 %[text] **D3.** Plot both concentrations against time on the same axes: drug A as a solid red line and drug B as a dashed green line. Add a title, label both axes with units and add a legend that names the two drugs.
 %[text] The two lines at the bottom of the section look at your figure. The first counts the curves on it and should print 2. The second prints a 1 for each of the title, x label, y label and legend that it finds, so you want four 1s.
 clf
-% D3: write your plot commands below this line
+% D3: write your plot commands between these lines
+% ------------------------------------------- %
 
+% ------------------------------------------- %
 ax = gca;
 d3_curves = numel(findobj(ax, 'Type', 'line'))
 d3_title_x_y_legend = [~isempty(ax.Title.String), ~isempty(ax.XLabel.String), ~isempty(ax.YLabel.String), ~isempty(ax.Legend)]
@@ -339,8 +351,10 @@ title('Cosine')
 %[text] **D5.** Draw the two drugs in separate graphs, one **above** the other: drug A on top and drug B underneath. Give each one a title and axis labels. The last line counts the graphs in your figure and should print 2.
 %[text] You do not need `hold on` here. Each subplot is its own graph, and `hold on` only matters when you draw more than one curve on the same graph.
 clf
-% D5: write your subplot and plot commands below this line
+% D5: write your subplot and plot commands between these lines
+% ------------------------------------------- %
 
+% ------------------------------------------- %
 d5_graphs = numel(findobj(gcf, 'Type', 'axes'))
 %%
 %[text] ### Three dimensions
@@ -349,8 +363,10 @@ d5_graphs = numel(findobj(gcf, 'Type', 'axes'))
 %[text] **D6.** Draw a helix, the shape of one strand of DNA: x is the cosine of `turn`, y is the sine of `turn`, and z is `turn` itself. Label all three axes. The last line prints 1 if the plot is three-dimensional.
 clf
 turn = linspace(0, 10*pi, 500);
-% D6: write your plot3 command and labels below this line
+% D6: write your plot3 command and labels between these lines
+% ------------------------------------------- %
 
+% ------------------------------------------- %
 d6_is_3d = ~isequal(get(gca, 'View'), [0 90])
 %%
 %[text] ## E. Vectors as mathematical objects

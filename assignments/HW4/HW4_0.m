@@ -44,8 +44,10 @@ pk_peak = NaN
 %%
 %[text] **A4.** `hw4_gait.mat` holds one stride of a walking patient, recorded by a motion-capture system: time `t_s` (seconds) and the hip and knee flexion angles `hip_deg` and `knee_deg` (degrees). Load it, then store the largest knee angle.
 gait_file = fullfile('data', 'HW4', 'hw4_gait.mat');
-% A4: write your load statement below this line
+% A4: write your load statement between these lines
+% ------------------------------------------- %
 
+% ------------------------------------------- %
 knee_max = NaN
 %%
 %[text] **A5.** For the `.txt` file you had to choose names for the columns yourself, but the `.mat` file gave you `knee_deg` without asking. Why the difference?
@@ -93,15 +95,19 @@ ylabel('Number of patients')
 labs = readtable(fullfile('data', 'HW4', 'hw4_labs.csv'));
 %[text] **B1.** Plot glucose against age as markers with no line. Add a title and label both axes with units. The last line looks for one plotted line, a title and two axis labels, so you want four 1s.
 clf
-% B1: write your plot commands below this line
+% B1: write your plot commands between these lines
+% ------------------------------------------- %
 
+% ------------------------------------------- %
 ax = gca;   % gca means "get current axes": the plot you just drew
 b1_line_title_x_y = [numel(findobj(ax, 'Type', 'line')) == 1, ~isempty(ax.Title.String), ~isempty(ax.XLabel.String), ~isempty(ax.YLabel.String)]
 %%
 %[text] **B2.** Draw a histogram of the glucose values with a bin width of **10** mg/dL, a title and both axis labels. The last line prints the bin width it finds.
 clf
-% B2: write your histogram commands below this line
+% B2: write your histogram commands between these lines
+% ------------------------------------------- %
 
+% ------------------------------------------- %
 h_found = findobj(gca, 'Type', 'histogram');
 b2_bin_width = sum(arrayfun(@(h) h.BinWidth, h_found))
 %%
@@ -109,8 +115,10 @@ b2_bin_width = sum(arrayfun(@(h) h.BinWidth, h_found))
 glucose_mean = NaN
 glucose_median = NaN
 glucose_std = NaN
-% B3: write your two xline commands below this line
+% B3: write your two xline commands between these lines
+% ------------------------------------------- %
 
+% ------------------------------------------- %
 b3_lines = numel(findobj(gca, 'Type', 'constantline'))
 %%
 %[text] **B4.** Is the glucose distribution symmetric or skewed? Use your histogram and the mean and median to explain.
@@ -153,8 +161,10 @@ pk = load(fullfile('data', 'HW4', 'hw4_pk.txt'));
 pk_time = pk(:, 1);
 pk_conc = pk(:, 2);
 clf
-% C3: write your semilogy commands below this line
+% C3: write your semilogy commands between these lines
+% ------------------------------------------- %
 
+% ------------------------------------------- %
 c3_yscale = string(get(gca, 'YScale'))
 %%
 %[text] **C4.** The points in C3 fall on a straight line, so the decay is exponential. Fit a straight line to `log(pk_conc)` against `pk_time` with `polyfit` (Homework 3). The slope is -k. Store the elimination rate constant `k_elim` (per hour, a positive number) and the half-life in hours.
@@ -211,8 +221,10 @@ D2 = "";
 ankle_x = NaN;
 ankle_y = NaN;
 clf
-% D3: write your plot commands below this line
+% D3: write your plot commands between these lines
+% ------------------------------------------- %
 
+% ------------------------------------------- %
 ankle_lowest = min(ankle_y)
 %%
 %[text] **D4.** A marker on the knee is at (0.10, 0.48) m and a marker on the ankle is at (0.25, 0.10) m. The vector from the knee to the ankle has parts dx and dy. Calculate the angle of that vector in degrees, once with `atand(dy/dx)` and once with `atan2d(dy, dx)`.

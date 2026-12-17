@@ -33,4 +33,7 @@
 submit_pdf
 
 %% Local functions
-% Put every function you write below this line (a script's functions must come at the end).
+% Put every function you write between these lines (a script's functions must come at the end).
+% ------------------------------------------- %
+
+% ------------------------------------------- %

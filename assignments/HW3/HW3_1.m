@@ -133,8 +133,10 @@ cigarettes(end+1) = 20
 %[text] # Your turn
 %[text] **C1 and C2.** Work on the copy `vitals_fixed` so that the original matrix stays as it was (in some coding languages you need to specify a deep copy). First, patient 3's temperature was typed wrongly and should be 37.6: correct it. Second, a seventh patient arrives with the measurements 29, 70, 115, 75 and 36.7: add them as a new last row.
 vitals_fixed = vitals;
-% write your two statements below this line
+% write your two statements between these lines
+% ------------------------------------------- %
 
+% ------------------------------------------- %
 vitals_fixed
 %%
 %[text] **C3.** Predict what `v` looks like after growing the array with the second line, then run the section.
@@ -332,8 +334,10 @@ disp([name ' will be ' num2str(age) ' this year.'])
 %%
 %[text] # Your turn
 %[text] **F3.** Use `disp` to print the sentence "Patient 4 has a heart rate of 95 bpm." Take the 95 from `rate_patient_4` (question B1); do not type it.
-% write your statement below this line
+% write your statement between these lines
+% ------------------------------------------- %
 
+% ------------------------------------------- %
 %%
 %[text] ### 
 %[text] `fprintf` is a second way to print a sentence. You write the sentence with placeholders, then list the values that fill them, in order. `%d` is a placeholder for a whole (integer) number, `%.1f` for a (float) number with one decimal place and `%s` for text (string). End the sentence with `\n` to set a new line.
@@ -342,8 +346,10 @@ fprintf('%s is %d years old and weighs %.1f kg.\n', name, age, 41.37)
 %%
 %[text] # Your turn
 %[text] **F4.** Use `fprintf` to print "Patient 4 has a temperature of 38.4 degrees C." Take the temperature from `vitals` and show it with one decimal place.
-% write your statement below this line
+% write your statement between these lines
+% ------------------------------------------- %
 
+% ------------------------------------------- %
 %%
 %[text] ### Integer types
 %[text] A `double` can hold almost any number with about 16 significant digits, and it uses 8 bytes of memory. When the values are always whole numbers in a known range, MATLAB offers smaller **integer types**. The name tells you whether negative values are allowed (`int`) or not (`uint`, unsigned) and how many bits each value uses:
@@ -422,12 +428,16 @@ g_rates = vitals(:, 2);
 
 path_base = fullfile('assignments','HW3');
 
-% G1: build the path with fullfile, then write your save statement below it
+% G1: build the path with fullfile, then write your save statement between these lines
 vitals_file = NaN;
+% ------------------------------------------- %
 
+% ------------------------------------------- %
 clear g_ages g_rates
-% G2: write your load statement below this line
+% G2: write your load statement between these lines
+% ------------------------------------------- %
 
+% ------------------------------------------- %
 g_rates_is_back = exist('g_rates', 'var')
 clear g_ages g_rates
 % G2, second part: load only g_rates from your .mat file but call it g3_rates
@@ -436,8 +446,10 @@ g_ages_is_back = exist('g_ages', 'var')
 %%
 %[text] **G3.** Use `fullfile` again to build the path to a text file called `hw3_map.txt` inside `path_base`, and store it in `map_file`. Write `map_mmHg` from question D2 to that file with one value per line. Then read the file back into `map_check`, using `map_file` again.
 map_file = NaN;
-% write your writematrix statement below this line
+% write your writematrix statement between these lines
+% ------------------------------------------- %
 
+% ------------------------------------------- %
 map_check = NaN
 %%
 %[text] **G4.** Why do you think there are different ways to write data? which one is more flexible so that other programs can use the data?
@@ -445,11 +457,15 @@ G4 = ""; % write your reasoning here
 %%
 %[text] **Thread (ECG):** heart recordings come back all semester. Here you load one and plot it; in Homework 5.1 you count its beats with a loop, and in Homework 10.1 you remove the fuzz you can see on it.
 %[text] **G5.** The file `hw10_ecg.mat` in the folder `data/HW3` holds a 10-second ECG: the samples `ecg` (in mV) and the sampling rate `fs_ecg` (samples per second). Load it with `load` and a path built with `fullfile`. Compute how many seconds the recording lasts (the number of samples divided by the sampling rate). Then make the time of every sample, `t_ecg = (0:numel(ecg)-1) / fs_ecg;`, and plot the ECG against time with a title and both axis labels with units.
-% G5: write your load statement below this line
+% G5: write your load statement between these lines
+% ------------------------------------------- %
 
+% ------------------------------------------- %
 ecg_duration_s = NaN
-% G5: write your time vector and plot commands below this line
+% G5: write your time vector and plot commands between these lines
+% ------------------------------------------- %
 
+% ------------------------------------------- %
 %%
 %[text] ## H. Plotting and fitting a line
 %[text] 
@@ -471,8 +487,10 @@ ylabel('Value')
 %[text] **H1.** Plot systolic pressure against age using markers. Add a title and label both axes with units.
 ages_study = [25 32 38 45 51 58 63 70 76];
 systolic_study = [112 118 121 127 133 136 142 149 151];
-% write your plot commands below this line
+% write your plot commands between these lines
+% ------------------------------------------- %
 
+% ------------------------------------------- %
 %%
 %[text] ### 
 %[text] The points lie close to a straight line. **Curve fitting** finds the line that passes as near to all the points as possible.
@@ -490,8 +508,10 @@ y = NaN
 %%
 %[text] **H4.** Draw the data points again, then add the fitted line on the same axes with `hold on`. Label the plot as before. then write hold off.
 %[text] \*note there are multiple ways to plot a line. 
-% write your plot commands below this line
+% write your plot commands between these lines
+% ------------------------------------------- %
 
+% ------------------------------------------- %
 %%
 %[text] **H5.** What does the slope `p(1)` mean in this study? Give its value and its units in your answer.
 H5 = "";
@@ -503,8 +523,10 @@ V_L = 40;           % L
 k_per_h = 0.173;    % per hour
 t_pk = NaN;
 C_pk = NaN;
-% H6: write your plot commands below this line
+% H6: write your plot commands between these lines
+% ------------------------------------------- %
 
+% ------------------------------------------- %
 C_24h = NaN
 %%
 %[text] ## I. Solving a system of linear equations
