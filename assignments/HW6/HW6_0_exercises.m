@@ -13,7 +13,9 @@
 
 
 %% Exercise 3.5
-
+%{
+[write your answer here]
+%}
 
 %% Exercise 3.8
 
