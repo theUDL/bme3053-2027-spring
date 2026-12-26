@@ -1,8 +1,9 @@
 %[text] # Homework 8.1 - Reading, speeding up, debugging, testing and saving your code
 %[text] Your programs now have loops, branches and functions. This week is about making them **better**: reading code before you run it, replacing slow loops with array operations, measuring speed, finding bugs with the debugger and the profiler, testing with `assert`, and keeping every version of your work with git. Homework 8.2, the **speed competition**, then uses all of it.
-%[text] **Goal:** trace code by hand, vectorize loops with array operations and logical indexing, time code with `tic`/`toc` and `timeit`, preallocate, evaluate functions on 2-D grids with `meshgrid`, use implicit expansion instead of `repmat`, shift signals with `circshift`, use breakpoints and the profiler, write `assert` tests, commit your work with git, clean messy text with string functions, keep a value between function calls with `persistent`, and measure how the time to solve a linear system grows with its size (O(n^3)).
+%[text] **Goal:** trace code by hand, vectorize loops with array operations and logical indexing, time code with `tic`/`toc` and `timeit`, preallocate, evaluate functions on 2-D grids with `meshgrid`, use implicit expansion instead of `repmat`, shift signals with `circshift`, use breakpoints and the profiler, write `assert` tests, commit your work with git, and clean messy text with string functions. For extra credit: keep a value between function calls with `persistent`, and measure how the time to solve a linear system grows with its size (O(n^3)).
 %[text] **Accompaniment:** Lecture 9.1 (Running programs better, reading code, vectorization) and Lecture 9.2 (Version control, debugging, profiling, preallocation, testing). Everything you need to read is in this file.
 %[text] **How to work:** each section has a short explanation and an example to run, followed by questions. Click inside a section and press **Ctrl+Enter** (**Cmd+Enter** on a Mac) to run only that section. Replace every `NaN` with your own code and type written answers between the quotes `""`. Where a question says "predict", write your prediction **before** you run the section or read on. This is a week-long assignment, so do a few sections at a time.
+%[text] **Extra credit:** sections J and K are optional. Each is worth up to +5 % of Homework 8's points. Skipping them does not lower your score.
 %[text] Remember to save your progress as you go!
 % Ignore this: it is just code that sets up MATLAB for your homework. Run it every time you start working on your homework.
 clear; close all; clc;
@@ -222,9 +223,16 @@ hr_minutes = [72 80 95 101; 65 70 84 90; 80 82 88 99];
 hr_base = [70; 64; 78];
 hr_rise = NaN
 %%
-%[text] **B10.** `x_sig` is a short pressure signal. Use `circshift` to delay it by one sample, and then compute `x_step = x_sig - circshift(x_sig, 1)` (each sample minus the one before it). Look at the **first** element of `x_step`: which two samples does it subtract? (`diff(x_sig)` gives the other differences without this wrap-around, but it is one element shorter.)
+%[text] **B10.** `x_sig` is a short pressure signal (mmHg). Find how much it changes from each sample to the next, in two steps:
+%[text] - `x_delayed`: the signal delayed by one sample. Use `circshift`.
+%[text] - `x_step`: each sample minus the one before it. Use `x_sig` and `x_delayed`, with no loop. \
+%[text] **Check yourself:** the second element of `x_step` should be 84 - 80 = 4. From the second element on, `x_step` should be the same as `diff(x_sig)`, so `B10_matches` should be 1 (true).
 x_sig = [80 84 95 110 104 92 85];
+x_delayed = NaN
 x_step = NaN
+B10_matches = isequal(x_step(2:end), diff(x_sig))
+%[text] The **first** element of `x_step` is different: no sample comes before the first one. Which two samples of `x_sig` did MATLAB subtract there, and why?
+B10_first = "";
 %%
 %[text] ## C. How fast is it? tic, toc and timeit
 %[text]
@@ -440,22 +448,52 @@ G3 = "";
 %[text] - **`git status`** shows what has changed and what is staged. **`git diff`** shows the changed lines. **`git log --oneline`** lists the commits, newest first.
 %[text] - **`.gitignore`:** a text file listing files git should never track, such as `*.asv` (MATLAB autosaves) or large data files.
 %[text] - **Remote and push:** `git push` sends your commits to a copy on a server such as GitHub. \
-%[text] You cannot push to the course repository (it belongs to the instructor), so you will make **your own** repository for the speed competition (Homework 8.2) inside a folder that the course repository ignores.
+%[text] You cannot push to the course repository (it belongs to the instructor), so you will make **your own** repository for the speed competition (Homework 8.2). It is a new folder, `hw8_competition`, inside `assignments/HW8`. The course repository ignores that folder, so the two never mix.
 %[text] ### Where to type git commands
-%[text] On Windows use **Git Bash**; on a Mac use **Terminal**. You can also type them in the MATLAB Command Window with a `!` in front, for example `!git status`. The first time you ever commit, tell git who you are (once per computer):
-%[text] `git config --global user.name "Your Name"`
-%[text] `git config --global user.email "you@usf.edu"`
+%[text] Do all the steps below in the **MATLAB Command Window**. They are the same on Windows and on a Mac. A `!` at the start of a line sends the line to your computer instead of MATLAB, so **every git command starts with `!`**. The other commands (`cd`, `mkdir`, `copyfile`, `edit`) are MATLAB commands and have **no** `!`.
+%[text] (If you prefer Git Bash on Windows or Terminal on a Mac, the git commands are the same without the `!`.)
+%[text] **Once per computer,** tell git who you are, with your own name and email. Nothing is printed. If you skip this, your first commit stops with "Please tell me who you are".
+%[text] `!git config --global user.name "Your Name"`
+%[text] `!git config --global user.email "you@usf.edu"`
 %[text] # Your turn
-%[text] Do these steps in order. `cd` moves you into a folder; replace the start of the path with wherever your course folder is.
-%[text] 1. `cd` into your course folder, then into `assignments/HW8`. Make the competition folder and turn it into a repository: `mkdir hw8_competition`, `cd hw8_competition`, `git init`.
-%[text] 2. Copy the starter into it under the competition name: `cp ../hw8_entry_starter.m hw8_entry.m` (or, in the MATLAB Command Window: `copyfile(fullfile('assignments', 'HW8', 'hw8_entry_starter.m'), fullfile('assignments', 'HW8', 'hw8_competition', 'hw8_entry.m'))`). Open `hw8_entry.m` and change its first line to `function [mean_dose, frac_none] = hw8_entry(file)`. Save it.
-%[text] 3. Run `git status`. Note the word git uses for `hw8_entry.m` (H1).
-%[text] 4. `git add hw8_entry.m` then `git commit -m "Starter version of hw8_entry"`.
-%[text] 5. Make a file called `.gitignore` in `hw8_competition` containing the two lines `*.asv` and `*.mat`. Then `git add .gitignore` and `git commit -m "Ignore autosaves and data"`.
-%[text] 6. Practice one full round of the cycle with a small, harmless change: add a comment line with your name under the help lines of `hw8_entry.m` and save it. Run `git diff` to see exactly what changed, then `git add hw8_entry.m` and `git commit -m "Add my name"`.
-%[text] 7. Run `git log --oneline`. You should see three commits, newest first. \
-%[text] In Homework 8.2 you go on in this folder, with one commit for every improvement. You do **not** need to push it to GitHub: here git keeps the history of your own work.
-%[text] **H1.** In step 3, what word did `git status` use for a file that git is not tracking yet?
+%[text] Do steps 1 to 7 in order. Type one line at a time, press Enter, and compare with "You should see" before you go on.
+%[text] **If you take a break or run a section of this file,** MATLAB may be back in the course folder. Before the next git command, run the first section of this file (the one with `course_setup`; it moves MATLAB to your course folder), then type `cd assignments/HW8/hw8_competition`.
+%[text] **Step 1. Make the folder and turn it into a repository.** First run the first section of this file (the one with `course_setup`), so that MATLAB is in your course folder. Then type:
+%[text] `cd assignments/HW8`
+%[text] `mkdir hw8_competition`
+%[text] `cd hw8_competition`
+%[text] `!git init`
+%[text] You should see, on the last line: "Initialized empty Git repository in" and a path that ends in `hw8_competition/.git/`. (Some versions of git first print several "hint" lines about the name of the first branch. Ignore them.)
+%[text] Now type these two lines, which print nothing. They make git's output plain text, so it is easy to read in MATLAB and never stops to wait for a key.
+%[text] `!git config core.pager cat`
+%[text] `!git config color.ui false`
+%[text] **Step 2. Copy the starter and rename the function.**
+%[text] `copyfile('../hw8_entry_starter.m', 'hw8_entry.m')`
+%[text] `edit hw8_entry.m`
+%[text] In the editor, change **only the first line** of `hw8_entry.m` to the line below, then save the file.
+%[text] `function [mean_dose, frac_none] = hw8_entry(file)`
+%[text] **Step 3. Ask git what it sees.**
+%[text] `!git status`
+%[text] You should see: "No commits yet", and `hw8_entry.m` in a list. The heading of that list is the answer to H1. If you do not see "No commits yet", you are in the wrong folder: type `pwd` to check, and go back to step 1.
+%[text] **Step 4. Make your first commit.** Stage the file, then save the snapshot. Always include `-m` and a message in double quotes.
+%[text] `!git add hw8_entry.m`
+%[text] `!git commit -m "Starter version of hw8_entry"`
+%[text] You should see: "1 file changed", and your message.
+%[text] **Step 5. Tell git which files to ignore.** The first line makes a text file called `.gitignore` with two lines in it, `*.asv` and `*.mat`.
+%[text] `writelines(["*.asv"; "*.mat"], ".gitignore")`
+%[text] `!git add .gitignore`
+%[text] `!git commit -m "Ignore autosaves and data"`
+%[text] You should see: "1 file changed, 2 insertions(+)". Files whose names start with a dot are often hidden, so you may not see `.gitignore` in the folder. (On Windows, a warning about LF and CRLF is harmless.)
+%[text] **Step 6. Practice the everyday cycle: edit, look, stage, commit.** In `hw8_entry.m`, add a comment with your name on a new line right under the first line, for example `% Entry by Kim Patel`, and save the file. Then:
+%[text] `!git diff`
+%[text] You should see: your new line with a `+` in front of it. If nothing is printed, you have not saved the file.
+%[text] `!git add hw8_entry.m`
+%[text] `!git commit -m "Add my name"`
+%[text] **Step 7. Look at the history.**
+%[text] `!git log --oneline`
+%[text] You should see: three lines, one per commit, newest first. Each starts with the commit's short hash.
+%[text] You are done with the setup. In Homework 8.2 you go on in this folder, with one commit for every improvement. You do **not** need to push it to GitHub: here git keeps the history of your own work.
+%[text] **H1.** In step 3, what **one word** did `git status` use for a file that git is not tracking yet?
 H1_status_word = "";
 %%
 %[text] **H2.** What does `git add` do? What would happen if you ran `git commit` without it?
@@ -464,13 +502,13 @@ H2 = "";
 %[text] **H3.** Why put `*.asv` in `.gitignore`?
 H3 = "";
 %%
-%[text] **H4.** After step 7, copy the short hash of your newest commit (the 7 characters at the start of the first line of `git log --oneline`) and the number of commits in your log.
+%[text] **H4.** After step 7, copy the short hash of your newest commit (the characters at the start of the **first** line of `git log --oneline`, usually 7) into `H4_commit_hash`, between the quotes. Put the number of commits in your log in `H4_n_commits`.
 H4_commit_hash = "";
 H4_n_commits = NaN;
 %%
 %[text] ## I. Cleaning text before you use it
 %[text]
-%[text] Numbers from a monitor are tidy. Text typed by people is not. A sex column from three clinics might hold `"  Male"`, `"female "`, `"F"` and `"m"`, all meaning one of two things; drug names arrive as `"Metformin"`, `"metformin "` and `"METFORMIN"`; and a device may send its vitals as one line of text, `"HR=72; SpO2=97"`. Before you can count, compare or average anything, you **clean** the text. A few functions do almost all of the work, and each one works on a whole string array at once (no loop):
+%[text] Numbers from a monitor are tidy. Text typed by people is not. A yes-or-no question asked at three clinics might come back as `"  No"`, `"yes "`, `"Y"` and `"n"`, all meaning one of two things; drug names arrive as `"Metformin"`, `"metformin "` and `"METFORMIN"`; and a device may send its vitals as one line of text, `"HR=72; SpO2=97"`. Before you can count, compare or average anything, you **clean** the text. A few functions do almost all of the work, and each one works on a whole string array at once (no loop):
 %[text] - `strip(s)` (or `strtrim(s)`) removes spaces at the start and end. Spaces you cannot see are the most common reason two "equal" labels are not equal.
 %[text] - `lower(s)` and `upper(s)` change the case, so `"F"` and `"f"` become the same label.
 %[text] - `replace(s, old, new)` swaps every `old` for `new` (`strrep` does the same).
@@ -490,10 +528,10 @@ values_ex = str2double(pieces_ex(2:2:end))
 lengths_ex = [numel("Metformin"), strlength("Metformin"), numel('Metformin')]
 %%
 %[text] # Your turn
-%[text] **I1.** `raw_sex` was typed by hand at three clinics. Clean it into `sex_tidy` (no spaces at the ends, all lower case) in one line. Then count the female patients in `n_female` (some are `"female"` and some just `"f"`: what do they all start with?).
-raw_sex = ["  Male", "female ", "F", "m", " FEMALE", "male", "f "];
-sex_tidy = NaN
-n_female = NaN
+%[text] **I1.** Three clinics asked each patient "Did you fast before this blood test?" and typed the answers by hand in `raw_fasted`. Clean it into `fasted_tidy` (no spaces at the ends, all lower case) in one line. Then count the patients who fasted in `n_fasted` (some are `"yes"` and some just `"y"`: what do they all start with?).
+raw_fasted = ["  No", "yes ", "Y", "n", " YES", "no", "y "];
+fasted_tidy = NaN
+n_fasted = NaN
 %%
 %[text] **I2.** `meds` is a medication list. Make `has_metformin`, a logical row that is `true` for every entry that mentions metformin in any capitalization. Then count how many entries end with a dose in `"mg"` in `n_with_dose`.
 meds = ["Metformin 500 mg", "metformin 1000 mg", "INSULIN glargine", "Lisinopril 10 mg", "insulin lispro", "Atorvastatin 20mg"];
@@ -514,8 +552,9 @@ sample_id = 'BME-2027 pt 42';
 n_letters = NaN
 n_spaces = NaN
 %%
-%[text] ## J. Remembering between calls: persistent variables
+%[text] ## J. Extra credit: remembering between calls with persistent variables
 %[text]
+%[text] **Sections J and K are optional** (up to +5 % each). To skip them, leave them as they are and go to section L. The checker lists them separately, so they never lower your score.
 %[text] A function's workspace is wiped when it returns, so a normal variable cannot remember anything from one call to the next. A variable declared `persistent` keeps its value between calls of **that one function**. It starts as `[]` the very first time, so the usual pattern is to give it a starting value only when it is still empty:
 %[text] `function n = hw8_counter()`
 %[text] `%HW8_COUNTER Return how many times this function has been called.`
@@ -544,7 +583,7 @@ else
     count_after_clear = NaN
 end
 %%
-%[text] ## K. How the cost of solving grows
+%[text] ## K. Extra credit: how the cost of solving grows
 %[text]
 %[text] **Thread (linear systems):** in Homework 7.1 you wrote `gauss_solve`. Now time it against MATLAB's `A\b` as the system gets bigger.
 %[text] **Counting the work.** Forward elimination has a loop over the n columns, inside it a loop over the rows below (up to n), and each row operation changes up to n numbers: three nested levels of about n each, roughly n^3/3 multiplications. We say its cost is **O(n^3)**, "order n cubed": doubling n multiplies the work by 2^3 = 8. Back substitution is only O(n^2), so for large n the elimination is what counts.
@@ -585,8 +624,8 @@ L1 = "";
 %[text] ## Check and submit
 %[text] Press **Run** to run the whole file from top to bottom. The line below checks your answers and lists each one as correct, wrong or blank.
 %[text] A few seconds after the run finishes, a PDF of it is saved in this week's homework folder, next to this file. Watch the Command Window for the "Saved" message. Fix what is wrong and press **Run** again as often as you like. Every run saves a new PDF, and each PDF ends with the history of all your runs. Upload the newest PDF to Canvas.
-%[text] Upload your function files `hw8_quadratic.m` (your fixed copy) and `hw8_counter.m` to Canvas with the PDF. Then open **`HW8_2.m`**, the speed competition.
-%[text] **Grading:** 80% for completion (a full, honest attempt at every question) and 20% for correctness.
+%[text] Upload your function file `hw8_quadratic.m` (your fixed copy) to Canvas with the PDF. If you did section J, upload `hw8_counter.m` too. Then open **`HW8_2.m`**, the speed competition.
+%[text] **Grading:** 80% for completion (a full, honest attempt at every question) and 20% for correctness. Sections J and K are extra credit on top.
 check_HW8_1
 fprintf('done!!\n')
 
