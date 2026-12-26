@@ -44,7 +44,7 @@ pk_peak = NaN
 %%
 %[text] **A4.** `hw4_gait.mat` holds one stride of a walking patient, recorded by a motion-capture system: time `t_s` (seconds) and the hip and knee flexion angles `hip_deg` and `knee_deg` (degrees). Load it, then store the largest knee angle.
 gait_file = fullfile('data', 'HW4', 'hw4_gait.mat');
-% A4: write your load statement between these lines
+% A4: edit the code between these lines (use as many lines as you need)
 % ------------------------------------------- %
 
 % ------------------------------------------- %
@@ -95,7 +95,7 @@ ylabel('Number of patients')
 labs = readtable(fullfile('data', 'HW4', 'hw4_labs.csv'));
 %[text] **B1.** Plot glucose against age as markers with no line. Add a title and label both axes with units. The last line looks for one plotted line, a title and two axis labels, so you want four 1s.
 clf
-% B1: write your plot commands between these lines
+% B1: edit the code between these lines (use as many lines as you need)
 % ------------------------------------------- %
 
 % ------------------------------------------- %
@@ -104,7 +104,7 @@ b1_line_title_x_y = [numel(findobj(ax, 'Type', 'line')) == 1, ~isempty(ax.Title.
 %%
 %[text] **B2.** Draw a histogram of the glucose values with a bin width of **10** mg/dL, a title and both axis labels. The last line prints the bin width it finds.
 clf
-% B2: write your histogram commands between these lines
+% B2: edit the code between these lines (use as many lines as you need)
 % ------------------------------------------- %
 
 % ------------------------------------------- %
@@ -115,7 +115,7 @@ b2_bin_width = sum(arrayfun(@(h) h.BinWidth, h_found))
 glucose_mean = NaN
 glucose_median = NaN
 glucose_std = NaN
-% B3: write your two xline commands between these lines
+% B3: edit the code between these lines (use as many lines as you need)
 % ------------------------------------------- %
 
 % ------------------------------------------- %
@@ -161,7 +161,7 @@ pk = load(fullfile('data', 'HW4', 'hw4_pk.txt'));
 pk_time = pk(:, 1);
 pk_conc = pk(:, 2);
 clf
-% C3: write your semilogy commands between these lines
+% C3: edit the code between these lines (use as many lines as you need)
 % ------------------------------------------- %
 
 % ------------------------------------------- %
@@ -221,7 +221,7 @@ D2 = "";
 ankle_x = NaN;
 ankle_y = NaN;
 clf
-% D3: write your plot commands between these lines
+% D3: edit the code between these lines (use as many lines as you need)
 % ------------------------------------------- %
 
 % ------------------------------------------- %

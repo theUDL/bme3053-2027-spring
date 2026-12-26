@@ -133,7 +133,7 @@ cigarettes(end+1) = 20
 %[text] # Your turn
 %[text] **C1 and C2.** Work on the copy `vitals_fixed` so that the original matrix stays as it was (in some coding languages you need to specify a deep copy). First, patient 3's temperature was typed wrongly and should be 37.6: correct it. Second, a seventh patient arrives with the measurements 29, 70, 115, 75 and 36.7: add them as a new last row.
 vitals_fixed = vitals;
-% write your two statements between these lines
+% edit the code between these lines (use as many lines as you need)
 % ------------------------------------------- %
 
 % ------------------------------------------- %
@@ -334,7 +334,7 @@ disp([name ' will be ' num2str(age) ' this year.'])
 %%
 %[text] # Your turn
 %[text] **F3.** Use `disp` to print the sentence "Patient 4 has a heart rate of 95 bpm." Take the 95 from `rate_patient_4` (question B1); do not type it.
-% write your statement between these lines
+% edit the code between these lines (use as many lines as you need)
 % ------------------------------------------- %
 
 % ------------------------------------------- %
@@ -346,7 +346,7 @@ fprintf('%s is %d years old and weighs %.1f kg.\n', name, age, 41.37)
 %%
 %[text] # Your turn
 %[text] **F4.** Use `fprintf` to print "Patient 4 has a temperature of 38.4 degrees C." Take the temperature from `vitals` and show it with one decimal place.
-% write your statement between these lines
+% edit the code between these lines (use as many lines as you need)
 % ------------------------------------------- %
 
 % ------------------------------------------- %
@@ -428,13 +428,13 @@ g_rates = vitals(:, 2);
 
 path_base = fullfile('assignments','HW3');
 
-% G1: build the path with fullfile, then write your save statement between these lines
+% G1: edit the code between these lines: build the path with fullfile, then write your save statement
 vitals_file = NaN;
 % ------------------------------------------- %
 
 % ------------------------------------------- %
 clear g_ages g_rates
-% G2: write your load statement between these lines
+% G2: edit the code between these lines (use as many lines as you need)
 % ------------------------------------------- %
 
 % ------------------------------------------- %
@@ -446,7 +446,7 @@ g_ages_is_back = exist('g_ages', 'var')
 %%
 %[text] **G3.** Use `fullfile` again to build the path to a text file called `hw3_map.txt` inside `path_base`, and store it in `map_file`. Write `map_mmHg` from question D2 to that file with one value per line. Then read the file back into `map_check`, using `map_file` again.
 map_file = NaN;
-% write your writematrix statement between these lines
+% edit the code between these lines (use as many lines as you need)
 % ------------------------------------------- %
 
 % ------------------------------------------- %
@@ -457,12 +457,12 @@ G4 = ""; % write your reasoning here
 %%
 %[text] **Thread (ECG):** heart recordings come back all semester. Here you load one and plot it; in Homework 5.1 you count its beats with a loop, and in Homework 10.1 you remove the fuzz you can see on it.
 %[text] **G5.** The file `hw10_ecg.mat` in the folder `data/HW3` holds a 10-second ECG: the samples `ecg` (in mV) and the sampling rate `fs_ecg` (samples per second). Load it with `load` and a path built with `fullfile`. Compute how many seconds the recording lasts (the number of samples divided by the sampling rate). Then make the time of every sample, `t_ecg = (0:numel(ecg)-1) / fs_ecg;`, and plot the ECG against time with a title and both axis labels with units.
-% G5: write your load statement between these lines
+% G5: edit the code between these lines (use as many lines as you need)
 % ------------------------------------------- %
 
 % ------------------------------------------- %
 ecg_duration_s = NaN
-% G5: write your time vector and plot commands between these lines
+% G5: edit the code between these lines (use as many lines as you need)
 % ------------------------------------------- %
 
 % ------------------------------------------- %
@@ -487,7 +487,7 @@ ylabel('Value')
 %[text] **H1.** Plot systolic pressure against age using markers. Add a title and label both axes with units.
 ages_study = [25 32 38 45 51 58 63 70 76];
 systolic_study = [112 118 121 127 133 136 142 149 151];
-% write your plot commands between these lines
+% edit the code between these lines (use as many lines as you need)
 % ------------------------------------------- %
 
 % ------------------------------------------- %
@@ -508,7 +508,7 @@ y = NaN
 %%
 %[text] **H4.** Draw the data points again, then add the fitted line on the same axes with `hold on`. Label the plot as before. then write hold off.
 %[text] \*note there are multiple ways to plot a line. 
-% write your plot commands between these lines
+% edit the code between these lines (use as many lines as you need)
 % ------------------------------------------- %
 
 % ------------------------------------------- %
@@ -523,7 +523,7 @@ V_L = 40;           % L
 k_per_h = 0.173;    % per hour
 t_pk = NaN;
 C_pk = NaN;
-% H6: write your plot commands between these lines
+% H6: edit the code between these lines (use as many lines as you need)
 % ------------------------------------------- %
 
 % ------------------------------------------- %

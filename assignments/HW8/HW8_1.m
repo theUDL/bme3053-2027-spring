@@ -1,5 +1,5 @@
 %[text] # Homework 8.1 - Reading, speeding up, debugging, testing and saving your code
-%[text] Your programs now have loops, branches and functions. This week is about making them **better**: reading code before you run it, replacing slow loops with array operations, measuring speed, finding bugs with the debugger and the profiler, testing with `assert`, and keeping every version of your work with git. It ends with the **HW 8 speed competition**.
+%[text] Your programs now have loops, branches and functions. This week is about making them **better**: reading code before you run it, replacing slow loops with array operations, measuring speed, finding bugs with the debugger and the profiler, testing with `assert`, and keeping every version of your work with git. Homework 8.2, the **speed competition**, then uses all of it.
 %[text] **Goal:** trace code by hand, vectorize loops with array operations and logical indexing, time code with `tic`/`toc` and `timeit`, preallocate, evaluate functions on 2-D grids with `meshgrid`, use implicit expansion instead of `repmat`, shift signals with `circshift`, use breakpoints and the profiler, write `assert` tests, commit your work with git, clean messy text with string functions, keep a value between function calls with `persistent`, and measure how the time to solve a linear system grows with its size (O(n^3)).
 %[text] **Accompaniment:** Lecture 9.1 (Running programs better, reading code, vectorization) and Lecture 9.2 (Version control, debugging, profiling, preallocation, testing). Everything you need to read is in this file.
 %[text] **How to work:** each section has a short explanation and an example to run, followed by questions. Click inside a section and press **Ctrl+Enter** (**Cmd+Enter** on a Mac) to run only that section. Replace every `NaN` with your own code and type written answers between the quotes `""`. Where a question says "predict", write your prediction **before** you run the section or read on. This is a week-long assignment, so do a few sections at a time.
@@ -168,6 +168,64 @@ hr_mean_bpm = NaN
 %[text] **B7.** How many beats have an instantaneous heart rate above 120 bpm? Build on B5 and B6.
 n_fast_beats = NaN
 %%
+%[text] ### Vectorization in 2-D: grids without loops
+%[text] Vectorization also works in two dimensions. To evaluate a formula f(x, y) at every pair of an x vector and a y vector, you could write a double loop. Instead, `[X, Y] = meshgrid(x, y)` makes two matrices of the same size: every **row** of `X` is a copy of `x`, and every **column** of `Y` is a copy of `y`. Then one element-by-element expression evaluates f on the whole grid at once: element (i, j) belongs to `y(i)` and `x(j)`.
+%[text] - Show the result with `surf(X, Y, Z)` (a 3-D surface), `contour(X, Y, Z)` (lines of equal value) or `imagesc(x, y, Z)` (colors).
+%[text] - `repmat(A, m, n)` tiles copies of `A`, m down and n across. You often do not need it: when a **column** and a **row** meet in `+`, `-`, `.*` or `./`, MATLAB expands them to a full matrix by itself (**implicit expansion**). `col + row` gives the same matrix as `repmat(col, 1, numel(row)) + repmat(row, numel(col), 1)`.
+%[text] - `circshift(x, k)` moves every element of a vector k places to the right; the elements that fall off the end come back in at the start (they **wrap around**). `flip(x)` reverses the order. \
+%[text] ### Example
+%[text] A laser spot on the skin has a Gaussian intensity profile, I(x, y) = exp(−(x² + y²) / (2σ²)) with σ = 1.5 mm. Double loop, then grid:
+xs_mm = -4:0.5:4;
+ys_mm = -3:0.5:3;
+sigma_mm = 1.5;
+spot_loop = zeros(numel(ys_mm), numel(xs_mm));
+for i = 1:numel(ys_mm)
+    for j = 1:numel(xs_mm)
+        spot_loop(i, j) = exp(-(xs_mm(j)^2 + ys_mm(i)^2) / (2*sigma_mm^2));
+    end
+end
+[Xs, Ys] = meshgrid(xs_mm, ys_mm);
+spot_grid = exp(-(Xs.^2 + Ys.^2) / (2*sigma_mm^2));
+same_spot = isequal(spot_loop, spot_grid)
+clf
+imagesc(xs_mm, ys_mm, spot_grid); axis image; colorbar
+xlabel('x (mm)'); ylabel('y (mm)'); title('Laser spot intensity')
+%[text] And `repmat` against implicit expansion, then `circshift` and `flip` on a short signal:
+base_col = [1; 2; 3];
+step_row = [10 20];
+same_expand = isequal(repmat(base_col, 1, 2) + repmat(step_row, 3, 1), base_col + step_row)
+sig_demo = [5 6 7 8];
+shifted_demo = circshift(sig_demo, 1)
+flipped_demo = flip(sig_demo)
+%%
+%[text] # Your turn
+%[text] **Thread (drug dosing):** the IV model from Homeworks 2.1 and 3.1 (same model, different patient: k = 0.2 per hour). Earlier you computed one curve; here you compute a whole table of curves, one per dose, without a loop.
+%[text] **B8.** After an IV bolus, the plasma concentration (mg/L) is C = dose / V · e^(−k t), with V = 40 L and k = 0.2 per hour. The loop below fills a table with one **row** per dose and one **column** per time. Use `meshgrid` (with the times first, so that the columns go with time) to compute the same matrix as `C_grid` without a loop. The next line checks it against the loop. Then show it with `surf(T, D, C_grid)` (or `contour`), with axis labels.
+doses_mg = 100:100:500;
+t_h = 0:0.5:24;
+C_loop = zeros(numel(doses_mg), numel(t_h));
+for i = 1:numel(doses_mg)
+    for j = 1:numel(t_h)
+        C_loop(i, j) = doses_mg(i) / 40 * exp(-0.2 * t_h(j));
+    end
+end
+C_grid = NaN;
+B8_matches = isequal(size(C_grid), size(C_loop)) && max(abs(C_grid(:) - C_loop(:))) < 1e-12
+clf
+% B8: edit the code between these lines (use as many lines as you need)
+% ------------------------------------------- %
+
+% ------------------------------------------- %
+%%
+%[text] **B9.** Three patients' heart rates (bpm) were recorded every minute for four minutes. Their resting rates are in the column `hr_base`. Subtract each patient's resting rate from their own row in **one** line with implicit expansion (no `repmat`, no loop), to get the rise above rest.
+hr_minutes = [72 80 95 101; 65 70 84 90; 80 82 88 99];
+hr_base = [70; 64; 78];
+hr_rise = NaN
+%%
+%[text] **B10.** `x_sig` is a short pressure signal. Use `circshift` to delay it by one sample, and then compute `x_step = x_sig - circshift(x_sig, 1)` (each sample minus the one before it). Look at the **first** element of `x_step`: which two samples does it subtract? (`diff(x_sig)` gives the other differences without this wrap-around, but it is one element shorter.)
+x_sig = [80 84 95 110 104 92 85];
+x_step = NaN
+%%
 %[text] ## C. How fast is it? tic, toc and timeit
 %[text]
 %[text] To find out whether a change made your code faster, **measure** it.
@@ -308,7 +366,7 @@ mean_fixed = NaN
 %[text] ## F. The profiler: where does the time go?
 %[text]
 %[text] `timeit` tells you **how long** code takes. The **profiler** tells you **where** the time goes: which functions and which lines. Speed up the slowest part first. Making a line that takes 1% of the time twice as fast gains nothing.
-%[text] Run these lines in the **Command Window**. `hw8_entry_starter` is the slow dose finder you will speed up in section I (open it and read the comments at the top first). It takes about 10 seconds on its own, and much longer with the profiler on, so be patient.
+%[text] Run these lines in the **Command Window**. `hw8_entry_starter` is the slow dose finder you will speed up in Homework 8.2, the speed competition (open it and read the comments at the top first). It takes about 10 seconds on its own, and much longer with the profiler on, so be patient.
 %[text] `hw8_entry_starter` is a **function**, so it cannot be run with the Run button: it needs its input, the name of a patient file. `hw8_practice_file` gives it.
 %[text] `file = hw8_practice_file();`
 %[text] `profile on`
@@ -382,7 +440,7 @@ G3 = "";
 %[text] - **`git status`** shows what has changed and what is staged. **`git diff`** shows the changed lines. **`git log --oneline`** lists the commits, newest first.
 %[text] - **`.gitignore`:** a text file listing files git should never track, such as `*.asv` (MATLAB autosaves) or large data files.
 %[text] - **Remote and push:** `git push` sends your commits to a copy on a server such as GitHub. \
-%[text] You cannot push to the course repository (it belongs to the instructor), so for the competition you will make **your own** repository inside a folder that the course repository ignores.
+%[text] You cannot push to the course repository (it belongs to the instructor), so you will make **your own** repository for the speed competition (Homework 8.2) inside a folder that the course repository ignores.
 %[text] ### Where to type git commands
 %[text] On Windows use **Git Bash**; on a Mac use **Terminal**. You can also type them in the MATLAB Command Window with a `!` in front, for example `!git status`. The first time you ever commit, tell git who you are (once per computer):
 %[text] `git config --global user.name "Your Name"`
@@ -394,9 +452,9 @@ G3 = "";
 %[text] 3. Run `git status`. Note the word git uses for `hw8_entry.m` (H1).
 %[text] 4. `git add hw8_entry.m` then `git commit -m "Starter version of hw8_entry"`.
 %[text] 5. Make a file called `.gitignore` in `hw8_competition` containing the two lines `*.asv` and `*.mat`. Then `git add .gitignore` and `git commit -m "Ignore autosaves and data"`.
-%[text] 6. Every time you improve `hw8_entry.m` in section I and `hw8_check_entry` shows the answer is still right (or better), commit again with a message that says what you changed: `git add hw8_entry.m` then `git commit -m "Read the file once with readmatrix"`. Use `git diff` before you add, to see exactly what changed.
-%[text] 7. When you are finished, run `git log --oneline`. \
-%[text] You do **not** need to push this repository to GitHub. Here git keeps the history of your own work; the competition entry itself is uploaded to Canvas (section I).
+%[text] 6. Practice one full round of the cycle with a small, harmless change: add a comment line with your name under the help lines of `hw8_entry.m` and save it. Run `git diff` to see exactly what changed, then `git add hw8_entry.m` and `git commit -m "Add my name"`.
+%[text] 7. Run `git log --oneline`. You should see three commits, newest first. \
+%[text] In Homework 8.2 you go on in this folder, with one commit for every improvement. You do **not** need to push it to GitHub: here git keeps the history of your own work.
 %[text] **H1.** In step 3, what word did `git status` use for a file that git is not tracking yet?
 H1_status_word = "";
 %%
@@ -410,88 +468,7 @@ H3 = "";
 H4_commit_hash = "";
 H4_n_commits = NaN;
 %%
-%[text] ## I. The HW 8 competition: the fastest dose finder
-%[text]
-%[text] A new drug works only if its peak concentration in the blood is above 5 mg/L, and it is toxic above 7 mg/L. Patients absorb and clear it at different rates, so each needs their own dose. `hw8_entry_starter` simulates every patient in a file at 23 candidate doses, finds each patient's smallest safe dose, and returns the mean dose and the fraction of patients with no safe dose (its comments explain the model). It gets the right answer, but it takes about **10 seconds**.
-%[text] Your challenge: make `hw8_entry` as **fast** as possible **without changing the answer**. There are **4 places** in the starter that slow it down. Find them (section F) and fix them.
-%[text] - Your entry is `hw8_competition/hw8_entry.m`, made in section H. Its first line must stay `function [mean_dose, frac_none] = hw8_entry(file)`. Read the patients from the file it is given: the hidden files have other patients, and not always 500 of them. Keep the settings at the top (doses, `C_eff`, `C_tox`, `t_end`, `n_steps`) and the method (Euler steps): the answer must be exactly what the starter would give for that file. Base MATLAB only. No `persistent` or `global` variables (they could remember the answer between timing runs), no files written, no plots, no printing. Helper functions go at the end of `hw8_entry.m`, as local functions.
-%[text] - `hw8_entry.m` is a function, so pressing Run on it fails ("Not enough input arguments"). Open **`hw8_run_entry.m`** (in `assignments/HW8`) and press Run instead: it calls your `hw8_entry` with the practice file and tells you whether the answer is still right. Set breakpoints in `hw8_entry.m` and run `hw8_run_entry` to step through your code.
-%[text] - Run `hw8_check_entry` in the Command Window (after running `activate` once, so MATLAB can find your new folder). It checks the answer, times your entry with `timeit`, and tells you how many times faster than the starter it is.
-%[text] **How to enter:** upload the single file `hw8_entry.m` (from `hw8_competition`) to the separate Canvas assignment **"Homework 8: Speed Competition"**, not with this homework's PDF. Keep its first line exactly `function [mean_dose, frac_none] = hw8_entry(file)`. The instructor runs every entry on the same computer with the same code. Pushing to GitHub is not required.
-%[text] **Scoring:** your entry runs on three hidden patient files. It must get the right answer on each; the fastest total time wins. An entry that gets a file wrong (or stops with an error) ranks below every entry that got them all right. Winners are announced on Tuesday 3/30, and they win **chocolate**.
-%[text] A good plan, using everything in this homework:
-%[text] 1. Profile the starter (section F). Fix one slow place at a time, starting with the slowest.
-%[text] 2. After **every** change, run `hw8_run_entry` or `hw8_check_entry`: the answer must not change (section G: that is your test). Then commit (section H), so you can go back if a change breaks something.
-%[text] 3. Profile again after each fix: once one slow place is gone, a different one becomes the slowest.
-%[text] 4. The last and hardest step: does the code need a loop over the patients and the doses at all? (Sections B and K.)
-%[text] **I1.** Copy your time and the starter's time from your last `hw8_check_entry` report, and the speed-up it printed.
-competition_time_s = NaN;
-competition_starter_s = NaN;
-competition_speedup = NaN;
-%%
-%[text] **I2.** What were the 4 slow places, and what did you change in each? Which change gave the biggest speed-up?
-I2 = "";
-%%
-%[text] ## K. 2-D grids without loops
-%[text]
-%[text] Vectorization also works in two dimensions. To evaluate a formula f(x, y) at every pair of an x vector and a y vector, you could write a double loop. Instead, `[X, Y] = meshgrid(x, y)` makes two matrices of the same size: every **row** of `X` is a copy of `x`, and every **column** of `Y` is a copy of `y`. Then one element-by-element expression evaluates f on the whole grid at once: element (i, j) belongs to `y(i)` and `x(j)`.
-%[text] - Show the result with `surf(X, Y, Z)` (a 3-D surface), `contour(X, Y, Z)` (lines of equal value) or `imagesc(x, y, Z)` (colors).
-%[text] - `repmat(A, m, n)` tiles copies of `A`, m down and n across. You often do not need it: when a **column** and a **row** meet in `+`, `-`, `.*` or `./`, MATLAB expands them to a full matrix by itself (**implicit expansion**). `col + row` gives the same matrix as `repmat(col, 1, numel(row)) + repmat(row, numel(col), 1)`.
-%[text] - `circshift(x, k)` moves every element of a vector k places to the right; the elements that fall off the end come back in at the start (they **wrap around**). `flip(x)` reverses the order. \
-%[text] ### Example
-%[text] A laser spot on the skin has a Gaussian intensity profile, I(x, y) = exp(−(x² + y²) / (2σ²)) with σ = 1.5 mm. Double loop, then grid:
-xs_mm = -4:0.5:4;
-ys_mm = -3:0.5:3;
-sigma_mm = 1.5;
-spot_loop = zeros(numel(ys_mm), numel(xs_mm));
-for i = 1:numel(ys_mm)
-    for j = 1:numel(xs_mm)
-        spot_loop(i, j) = exp(-(xs_mm(j)^2 + ys_mm(i)^2) / (2*sigma_mm^2));
-    end
-end
-[Xs, Ys] = meshgrid(xs_mm, ys_mm);
-spot_grid = exp(-(Xs.^2 + Ys.^2) / (2*sigma_mm^2));
-same_spot = isequal(spot_loop, spot_grid)
-clf
-imagesc(xs_mm, ys_mm, spot_grid); axis image; colorbar
-xlabel('x (mm)'); ylabel('y (mm)'); title('Laser spot intensity')
-%[text] And `repmat` against implicit expansion, then `circshift` and `flip` on a short signal:
-base_col = [1; 2; 3];
-step_row = [10 20];
-same_expand = isequal(repmat(base_col, 1, 2) + repmat(step_row, 3, 1), base_col + step_row)
-sig_demo = [5 6 7 8];
-shifted_demo = circshift(sig_demo, 1)
-flipped_demo = flip(sig_demo)
-%%
-%[text] # Your turn
-%[text] **Thread (drug dosing):** the IV model from Homeworks 2.1 and 3.1 (same model, different patient: k = 0.2 per hour). Earlier you computed one curve; here you compute a whole table of curves, one per dose, without a loop.
-%[text] **K1.** After an IV bolus, the plasma concentration (mg/L) is C = dose / V · e^(−k t), with V = 40 L and k = 0.2 per hour. The loop below fills a table with one **row** per dose and one **column** per time. Use `meshgrid` (with the times first, so that the columns go with time) to compute the same matrix as `C_grid` without a loop. The next line checks it against the loop. Then show it with `surf(T, D, C_grid)` (or `contour`), with axis labels.
-doses_mg = 100:100:500;
-t_h = 0:0.5:24;
-C_loop = zeros(numel(doses_mg), numel(t_h));
-for i = 1:numel(doses_mg)
-    for j = 1:numel(t_h)
-        C_loop(i, j) = doses_mg(i) / 40 * exp(-0.2 * t_h(j));
-    end
-end
-C_grid = NaN;
-K1_matches = isequal(size(C_grid), size(C_loop)) && max(abs(C_grid(:) - C_loop(:))) < 1e-12
-clf
-% K1: edit the code between these lines (use as many lines as you need)
-% ------------------------------------------- %
-
-% ------------------------------------------- %
-%%
-%[text] **K2.** Three patients' heart rates (bpm) were recorded every minute for four minutes. Their resting rates are in the column `hr_base`. Subtract each patient's resting rate from their own row in **one** line with implicit expansion (no `repmat`, no loop), to get the rise above rest.
-hr_minutes = [72 80 95 101; 65 70 84 90; 80 82 88 99];
-hr_base = [70; 64; 78];
-hr_rise = NaN
-%%
-%[text] **K3.** `x_sig` is a short pressure signal. Use `circshift` to delay it by one sample, and then compute `x_step = x_sig - circshift(x_sig, 1)` (each sample minus the one before it). Look at the **first** element of `x_step`: which two samples does it subtract? (`diff(x_sig)` gives the other differences without this wrap-around, but it is one element shorter.)
-x_sig = [80 84 95 110 104 92 85];
-x_step = NaN
-%%
-%[text] ## L. Cleaning text before you use it
+%[text] ## I. Cleaning text before you use it
 %[text]
 %[text] Numbers from a monitor are tidy. Text typed by people is not. A sex column from three clinics might hold `"  Male"`, `"female "`, `"F"` and `"m"`, all meaning one of two things; drug names arrive as `"Metformin"`, `"metformin "` and `"METFORMIN"`; and a device may send its vitals as one line of text, `"HR=72; SpO2=97"`. Before you can count, compare or average anything, you **clean** the text. A few functions do almost all of the work, and each one works on a whole string array at once (no loop):
 %[text] - `strip(s)` (or `strtrim(s)`) removes spaces at the start and end. Spaces you cannot see are the most common reason two "equal" labels are not equal.
@@ -513,31 +490,31 @@ values_ex = str2double(pieces_ex(2:2:end))
 lengths_ex = [numel("Metformin"), strlength("Metformin"), numel('Metformin')]
 %%
 %[text] # Your turn
-%[text] **L1.** `raw_sex` was typed by hand at three clinics. Clean it into `sex_tidy` (no spaces at the ends, all lower case) in one line. Then count the female patients in `n_female` (some are `"female"` and some just `"f"`: what do they all start with?).
+%[text] **I1.** `raw_sex` was typed by hand at three clinics. Clean it into `sex_tidy` (no spaces at the ends, all lower case) in one line. Then count the female patients in `n_female` (some are `"female"` and some just `"f"`: what do they all start with?).
 raw_sex = ["  Male", "female ", "F", "m", " FEMALE", "male", "f "];
 sex_tidy = NaN
 n_female = NaN
 %%
-%[text] **L2.** `meds` is a medication list. Make `has_metformin`, a logical row that is `true` for every entry that mentions metformin in any capitalization. Then count how many entries end with a dose in `"mg"` in `n_with_dose`.
+%[text] **I2.** `meds` is a medication list. Make `has_metformin`, a logical row that is `true` for every entry that mentions metformin in any capitalization. Then count how many entries end with a dose in `"mg"` in `n_with_dose`.
 meds = ["Metformin 500 mg", "metformin 1000 mg", "INSULIN glargine", "Lisinopril 10 mg", "insulin lispro", "Atorvastatin 20mg"];
 has_metformin = NaN
 n_with_dose = NaN
 %%
-%[text] **L3.** A thermometer set up in another country writes decimal commas. Turn `temps_text` into the numbers 36.8, 37.1 and 38.4 in `temps_num` with `replace` and `str2double` (one line). Try `str2double(temps_text)` alone first and see what goes wrong.
+%[text] **I3.** A thermometer set up in another country writes decimal commas. Turn `temps_text` into the numbers 36.8, 37.1 and 38.4 in `temps_num` with `replace` and `str2double` (one line). Try `str2double(temps_text)` alone first and see what goes wrong.
 temps_text = ["36,8", " 37.1", "38,4 "];
 temps_num = NaN
 %%
-%[text] **L4.** A bedside monitor sends one line of text. Use `split` (with both delimiters at once) and `str2double` to get the four numbers, in order, as a **column** in `vital_values`. Then store the oxygen saturation alone in `spo2`.
+%[text] **I4.** A bedside monitor sends one line of text. Use `split` (with both delimiters at once) and `str2double` to get the four numbers, in order, as a **column** in `vital_values`. Then store the oxygen saturation alone in `spo2`.
 monitor_line = "HR=72; SpO2=97; RR=16; Temp=36.9";
 vital_values = NaN
 spo2 = NaN
 %%
-%[text] **L5.** `sample_id` is a **character vector** (single quotes). Count its letters in `n_letters` and its spaces in `n_spaces`, with `isletter`, `isspace` and `sum`.
+%[text] **I5.** `sample_id` is a **character vector** (single quotes). Count its letters in `n_letters` and its spaces in `n_spaces`, with `isletter`, `isspace` and `sum`.
 sample_id = 'BME-2027 pt 42';
 n_letters = NaN
 n_spaces = NaN
 %%
-%[text] ## M. Remembering between calls: persistent variables
+%[text] ## J. Remembering between calls: persistent variables
 %[text]
 %[text] A function's workspace is wiped when it returns, so a normal variable cannot remember anything from one call to the next. A variable declared `persistent` keeps its value between calls of **that one function**. It starts as `[]` the very first time, so the usual pattern is to give it a starting value only when it is still empty:
 %[text] `function n = hw8_counter()`
@@ -552,8 +529,8 @@ n_spaces = NaN
 %[text] `clear hw8_counter` (or `clear functions`) resets it, so the next call starts again at 1. Note that a plain `clear`, like the one at the top of this file, does **not** reset it. Unlike a `global` variable, which any function or script can see and change (and which this course advises you to avoid), a persistent variable is private: only the function that declares it can touch it.
 %[text] A real use: a device driver that counts how many readings it has taken, or a function that loads a big data file only on its first call and keeps it for the next ones.
 %[text] # Your turn
-%[text] **M1.** Save the function above as `hw8_counter.m` in `assignments/HW8`. Before you run this section, predict the two numbers it prints: the value after four calls, and the value of the first call after `clear hw8_counter`.
-M1_prediction = "";
+%[text] **J1.** Save the function above as `hw8_counter.m` in `assignments/HW8`. Before you run this section, predict the two numbers it prints: the value after four calls, and the value of the first call after `clear hw8_counter`.
+J1_prediction = "";
 if exist('hw8_counter', 'file')
     clear hw8_counter
     for call = 1:3
@@ -567,17 +544,17 @@ else
     count_after_clear = NaN
 end
 %%
-%[text] ## N. How the cost of solving grows
+%[text] ## K. How the cost of solving grows
 %[text]
 %[text] **Thread (linear systems):** in Homework 7.1 you wrote `gauss_solve`. Now time it against MATLAB's `A\b` as the system gets bigger.
 %[text] **Counting the work.** Forward elimination has a loop over the n columns, inside it a loop over the rows below (up to n), and each row operation changes up to n numbers: three nested levels of about n each, roughly n^3/3 multiplications. We say its cost is **O(n^3)**, "order n cubed": doubling n multiplies the work by 2^3 = 8. Back substitution is only O(n^2), so for large n the elimination is what counts.
 %[text] `A\b` uses the same method (elimination with partial pivoting), but in compiled, highly optimized library code, so it is much faster at every size even though its work also grows as n^3. A measured time is work plus overhead: your function also pays for every pass of its MATLAB loops (about n^2 of them), so for small n the measured growth is usually **less** than 8 and gets closer to it as n grows.
 %[text] This section uses your `gauss_solve.m` from Homework 7.1 (`activate` puts the HW7 folder on the path). Each test matrix is random with n added on the diagonal, which keeps it well-conditioned (Homework 9 explains why that matters).
 %[text] # Your turn
-%[text] **N1.** Predict: if `gauss_solve` takes t seconds for a 100-by-100 system, about how many times t will it take for a 200-by-200 system?
-N1_prediction = NaN;
+%[text] **K1.** Predict: if `gauss_solve` takes t seconds for a 100-by-100 system, about how many times t will it take for a 200-by-200 system?
+K1_prediction = NaN;
 %%
-%[text] **N2.** The loop below builds a system for n = 50, 100 and 200 and stores the relative error of your solver against `A\b`. Replace the two `NaN`s in the loop with `timeit` calls (section C) that time `gauss_solve(A_sys, b_sys)` and `A_sys\b_sys`. Run it and look at the table and at `growth_100_to_200`, the measured growth from n = 100 to 200. How close was your prediction? (Your times will differ from your classmates'.)
+%[text] **K2.** The loop below builds a system for n = 50, 100 and 200 and stores the relative error of your solver against `A\b`. Replace the two `NaN`s in the loop with `timeit` calls (section C) that time `gauss_solve(A_sys, b_sys)` and `A_sys\b_sys`. Run it and look at the table and at `growth_100_to_200`, the measured growth from n = 100 to 200. How close was your prediction? (Your times will differ from your classmates'.)
 %[text] Then answer from the results, with one line of code each:
 %[text] - `backslash_faster_200`: is `A\b` faster than `gauss_solve` for n = 200? (a logical)
 %[text] - `errors_small`: are all three relative errors below 1e-8? (a logical; use `all`) \
@@ -591,8 +568,8 @@ if exist('gauss_solve', 'file')
         n_sys = n_list(m);
         A_sys = rand(n_sys) + n_sys*eye(n_sys);
         b_sys = rand(n_sys, 1);
-        t_gauss(m) = NaN;          % N2: time gauss_solve here
-        t_backslash(m) = NaN;      % N2: time A_sys\b_sys here
+        t_gauss(m) = NaN;          % K2: time gauss_solve here
+        t_backslash(m) = NaN;      % K2: time A_sys\b_sys here
         rel_err(m) = norm(gauss_solve(A_sys, b_sys) - A_sys\b_sys) / norm(A_sys\b_sys);
     end
 end
@@ -601,14 +578,14 @@ growth_100_to_200 = t_gauss(3) / t_gauss(2)
 backslash_faster_200 = NaN
 errors_small = NaN
 %%
-%[text] ## Wrap up
-%[text] **J1.** What was the most confusing part of this homework?
-J1 = "";
+%[text] ## L. Wrap up
+%[text] **L1.** What was the most confusing part of this homework?
+L1 = "";
 %%
 %[text] ## Check and submit
 %[text] Press **Run** to run the whole file from top to bottom. The line below checks your answers and lists each one as correct, wrong or blank.
 %[text] A few seconds after the run finishes, a PDF of it is saved in this week's homework folder, next to this file. Watch the Command Window for the "Saved" message. Fix what is wrong and press **Run** again as often as you like. Every run saves a new PDF, and each PDF ends with the history of all your runs. Upload the newest PDF to Canvas.
-%[text] Upload your function files `hw8_quadratic.m` (your fixed copy) and `hw8_counter.m` to Canvas with the PDF, and your competition entry `hw8_entry.m` as described in section I.
+%[text] Upload your function files `hw8_quadratic.m` (your fixed copy) and `hw8_counter.m` to Canvas with the PDF. Then open **`HW8_2.m`**, the speed competition.
 %[text] **Grading:** 80% for completion (a full, honest attempt at every question) and 20% for correctness.
 check_HW8_1
 fprintf('done!!\n')

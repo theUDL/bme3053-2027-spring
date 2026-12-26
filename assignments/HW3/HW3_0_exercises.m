@@ -2,6 +2,7 @@
 % Name:
 % Exercises from Chapter 1 of the course textbook (King and Aljabar, 2017).
 % Write each exercise in its own section. Run one section at a time with Ctrl+Enter.
+course_setup;   % finds your course folder so the data and files are found; run this line first
 
 %% Exercise 1.2
 
@@ -33,7 +34,7 @@
 submit_pdf
 
 %% Local functions
-% Put every function you write between these lines (a script's functions must come at the end).
+% Put every function you write between these lines (use as many lines as you need; a script's functions must come at the end).
 % ------------------------------------------- %
 
 % ------------------------------------------- %

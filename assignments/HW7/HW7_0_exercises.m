@@ -8,6 +8,11 @@ course_setup;   % finds your course folder so the data and files are found; run 
 
 
 %% Exercise 5.5
+% Steps 1-4 are code. The last question (which container was easier, and why?)
+% is a written answer: type it between the two lines below.
+%{
+[write your answer here]
+%}
 
 
 %% Exercise 5.7
